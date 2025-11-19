@@ -1,0 +1,22 @@
+[
+    {
+        "id": "HF110310",
+        "title": "Harmony of Hearts 24/25",
+        "mainImage": "https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/717bfb64-bda1-408f-bb80-c3cf7baad194.avif",
+        "thumbnails": [
+            "https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/717bfb64-bda1-408f-bb80-c3cf7baad194.avif",
+            "https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/25ace59b-9fd6-4e20-ae14-a38e9d19f46b.avif"
+        ],
+        "color": {
+            "name": "224 - Dusty Rose",
+            "code": "#BF8678"
+        },
+        "relatedProducts": [
+            "https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/704c8104-f2fb-4267-b5d5-b3301209dca1.avif",
+            "https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/74b683ac-7ff6-4975-926e-fa65d19fc477.avif",
+            "https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/5c4f1a8d-37a5-4499-8093-a945c020cf17.avif",
+            "https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/d2cce48a-f813-466f-aa1b-5c1bcb5ab02a.avif",
+            "https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/7159560a-e5ad-4d73-9697-6caeb70551b5.avif"
+        ]
+    }
+]

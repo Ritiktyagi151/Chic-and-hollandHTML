@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Address search with suggestions + Map</title>
+
+    <!-- Your project CSS -->
+    <link rel="stylesheet" href="assets/css/index.css" />
+    <link rel="stylesheet" href="assets/css/output.css" />
+    <link rel="stylesheet" href="assets/css/styless.css" />
+
+    <!-- Tailwind (single include) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        /* small extra styles for suggestions */
+        .suggestion-item {
+            cursor: pointer;
+        }
+
+        .suggestion-item:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+        }
+
+        /* responsive map heights: smaller on mobile, larger on desktop */
+        #map {
+            height: 50vh;
+            min-height: 320px;
+        }
+
+        @media (min-width: 1024px) {
+            #map {
+                height: 72vh;
+                min-height: 420px;
+            }
+        }
+
+        /* suggestions box shadow & nicer look */
+        #suggestions {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            z-index: 50;
+        }
+
+        /* Ensure main has dynamic padding-top to prevent overlap with fixed header */
+        main {
+            transition: padding-top 0.2s ease;
+        }
+
+        /* small popup when hovering suggestion (if desired) */
+        .suggestion-address {
+            font-size: 12px;
+            color: #475569;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+    <!-- NAV: loaded dynamically -->
+    <div id="navbar-header" class="w-full"></div>
+    <script>
+        fetch('header.html')
+            .then(r => r.text())
+            .then(html => {
+                document.getElementById('navbar-header').innerHTML = html;
+                // Fix for header overlap: Add padding-top to main after header loads
+                setTimeout(() => {
+                    const headerEl = document.getElementById('navbar-header');
+                    if (headerEl && headerEl.offsetHeight > 0) {
+                        const headerHeight = headerEl.offsetHeight;
+                        const mainEl = document.querySelector('main');
+                        if (mainEl) {
+                            mainEl.style.paddingTop = headerHeight + 'px';
+                        }
+                    }
+                }, 100);
+            })
+            .catch(e => console.error('Error loading header:', e));
+    </script>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 class="text-2xl sm:text-3xl font-semibold mb-6">Search Address</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- LEFT: Search area -->
+            <section class="lg:col-span-1 bg-white rounded-xl p-5 sm:p-6 shadow-sm">
+                <label for="addressInput" class="block text-sm font-medium text-slate-700 mb-3">Address / Postal
+                    Code</label>
+
+                <div class="space-y-4">
+                    <!-- Address input -->
+                    <div class="relative">
+                        <input id="addressInput" type="text" autocomplete="off" placeholder="Type an address or area..."
+                            class="w-full border border-slate-200 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
+                        <div id="suggestions"
+                            class="absolute left-0 right-0 mt-1 border rounded-md bg-white max-h-56 overflow-auto hidden">
+                        </div>
+                    </div>
+
+                    <!-- Postal code input -->
+                    <div>
+                        <input id="pinInput" type="text" inputmode="numeric" maxlength="10"
+                            placeholder="Postal code (e.g. 110001)"
+                            class="w-full border border-slate-200 rounded-md p-3 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex gap-3">
+                        <button id="searchBtn" type="button"
+                            class="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 focus:ring-2 focus:ring-indigo-300">Search</button>
+                        <button id="locBtn" type="button"
+                            class="px-4 py-2 bg-white border border-slate-200 rounded-md hover:bg-slate-50">Use my
+                            current location</button>
+                    </div>
+
+                    <!-- Chosen address display -->
+                    <div id="selectedInfo" class="text-sm text-slate-600 mt-2"></div>
+                </div>
+            </section>
+
+            <!-- RIGHT: Map -->
+            <section class="lg:col-span-2 z-10 bg-white rounded-xl p-4 shadow-sm">
+                <div id="map" class="rounded"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer loaded dynamically -->
+    <div id="footer-new" class="w-full"></div>
+    <script>
+        fetch('footer.html')
+            .then(r => r.text())
+            .then(html => { document.getElementById('footer-new').innerHTML = html; })
+            .catch(e => console.error('Error loading footer:', e));
+    </script>
+
+    <!-- Your optional mobile.js (load after DOM) -->
+    <script src="mobile.js" defer></script>
+
+    <!-- App JS -->
+    <script>
+        // Configuration
+        const NOMINATIM_SEARCH = 'https://nominatim.openstreetmap.org/search';
+        const NOMINATIM_REVERSE = 'https://nominatim.openstreetmap.org/reverse';
+
+        // DOM
+        const addressInput = document.getElementById('addressInput');
+        const pinInput = document.getElementById('pinInput');
+        const suggestionsEl = document.getElementById('suggestions');
+        const searchBtn = document.getElementById('searchBtn');
+        const locBtn = document.getElementById('locBtn');
+        const selectedInfo = document.getElementById('selectedInfo');
+
+        // Initialize Leaflet map
+        const map = L.map('map', { center: [-25.2744, 133.7751], zoom: 5, preferCanvas: true }); // Australia-centered default
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // red pin icon (map-pin style) using SVG in divIcon
+        function redPinIcon(size = 32) {
+            // size = height of the SVG (width will scale)
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(size*0.66)}" height="${size}" viewBox="0 0 24 36" preserveAspectRatio="xMidYMid meet">
+                  <path d="M12 0C7.03 0 3.5 3.6 3.5 8.05c0 6.28 7.9 15.46 7.9 15.46s7.9-9.18 7.9-15.46C20.5 3.6 16.97 0 12 0z" fill="#ef4444"/>
+                  <circle cx="12" cy="8.05" r="3.4" fill="#fff"/>
+                </svg>`;
+            return L.divIcon({
+                html: svg,
+                className: '',
+                iconSize: [Math.round(size*0.66), size],
+                iconAnchor: [Math.round(size*0.33), size], // anchor at bottom center of pin
+                popupAnchor: [0, -size - 4]
+            });
+        }
+
+        let marker = null;
+        function placeMarker(lat, lon, label, options = {}) {
+            if (marker) map.removeLayer(marker);
+            const icon = redPinIcon(options.size || 36);
+            marker = L.marker([lat, lon], { icon }).addTo(map);
+            if (label) marker.bindPopup(label).openPopup();
+            map.setView([lat, lon], options.zoom || 14);
+        }
+
+        // pinned places (exact/approx). Replace lat/lon if you have exact coordinates.
+        const pinnedPlaces = [
+            {
+                id: 'brunswick',
+                title: 'Brunswick',
+                lat: -37.7650,
+                lon: 144.9650,
+                display_name: 'Brunswick, VIC, Australia'
+            },
+            {
+                id: 'woolloongabba',
+                title: 'Woolloongabba',
+                lat: -27.4980,
+                lon: 153.0440,
+                display_name: 'Woolloongabba, QLD, Australia'
+            }
+        ];
+
+        // add pinned red pins to map
+        const pinnedLayerGroup = L.layerGroup().addTo(map);
+        pinnedPlaces.forEach(p => {
+            const m = L.marker([p.lat, p.lon], { icon: redPinIcon(28) }).addTo(pinnedLayerGroup);
+            m.bindPopup(`<strong>${p.title}</strong><div class="text-xs">${p.display_name}</div>`);
+        });
+
+        // Fit map to show both pinned points initially (with some padding)
+        const bounds = L.latLngBounds(pinnedPlaces.map(p => [p.lat, p.lon]));
+        map.fitBounds(bounds.pad(0.5));
+
+        // debounce
+        function debounce(fn, delay = 320) {
+            let t;
+            return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), delay); };
+        }
+
+        // fetch suggestions from Nominatim, and merge local pinnedPlaces matches (by name) on top
+        async function fetchSuggestions(query, countrycodes = '', limit = 6) {
+            if (!query || query.trim().length < 1) return [];
+            // local matches (case-insensitive substring match on title or display_name)
+            const qLower = query.trim().toLowerCase();
+            const localMatches = pinnedPlaces.filter(p => {
+                return p.title.toLowerCase().includes(qLower) || p.display_name.toLowerCase().includes(qLower);
+            }).map(p => ({
+                ...p,
+                isLocal: true,
+                lat: p.lat,
+                lon: p.lon,
+                display_name: p.display_name
+            }));
+
+            try {
+                const params = new URLSearchParams({
+                    q: query,
+                    format: 'jsonv2',
+                    addressdetails: 1,
+                    limit: limit,
+                    countrycodes: countrycodes || ''
+                });
+                const url = `${NOMINATIM_SEARCH}?${params.toString()}`;
+                const res = await fetch(url, { headers: { 'Accept-Language': 'en' } });
+                let remote = [];
+                if (res && res.ok) {
+                    remote = await res.json();
+                }
+                // Merge localMatches on top (avoid duplicates by coordinate)
+                const merged = [];
+                localMatches.forEach(lm => merged.push(lm));
+                remote.forEach(r => {
+                    const key = `${parseFloat(r.lat).toFixed(5)}|${parseFloat(r.lon).toFixed(5)}`;
+                    const existsLocal = localMatches.some(lm => {
+                        const lk = `${parseFloat(lm.lat).toFixed(5)}|${parseFloat(lm.lon).toFixed(5)}`;
+                        return lk === key;
+                    });
+                    if (!existsLocal) merged.push(r);
+                });
+                return merged.slice(0, limit);
+            } catch (e) {
+                console.error('Search error', e);
+                return localMatches.slice(0, limit);
+            }
+        }
+
+        function renderSuggestions(list) {
+            suggestionsEl.innerHTML = '';
+            if (!list || list.length === 0) { suggestionsEl.classList.add('hidden'); return; }
+            list.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'p-3 suggestion-item border-b last:border-b-0';
+                const display = item.display_name || item.title || `${item.lat}, ${item.lon}`;
+                const smallLatLon = (item.lat && item.lon) ? `<div class="text-xs text-slate-500 mt-1">Lat: ${parseFloat(item.lat).toFixed(4)}, Lon: ${parseFloat(item.lon).toFixed(4)}</div>` : '';
+                el.innerHTML = `<div class="font-medium text-sm">${display}</div>${smallLatLon}`;
+                el.addEventListener('click', async () => {
+                    addressInput.value = display;
+                    if (item.isLocal) {
+                        pinInput.value = item.postcode || '';
+                        placeMarker(item.lat, item.lon, display, { size: 40, zoom: 14 });
+                        selectedInfo.innerText = `Selected: ${display}`;
+                    } else {
+                        if (item.address && item.address.postcode) pinInput.value = item.address.postcode;
+                        placeMarker(item.lat, item.lon, display, { size: 40, zoom: 14 });
+                        selectedInfo.innerText = `Selected: ${display}`;
+                    }
+                    suggestionsEl.classList.add('hidden');
+                });
+                el.addEventListener('mouseenter', () => {
+                    selectedInfo.innerText = `Preview: ${display}`;
+                });
+                el.addEventListener('mouseleave', () => {
+                    if (addressInput.value && addressInput.value.trim().length > 0) {
+                        selectedInfo.innerText = `Search: ${addressInput.value}`;
+                    } else {
+                        selectedInfo.innerText = '';
+                    }
+                });
+                suggestionsEl.appendChild(el);
+            });
+            suggestionsEl.classList.remove('hidden');
+        }
+
+        const debouncedSearch = debounce(async () => {
+            const q = addressInput.value.trim();
+            if (q.length < 1) { suggestionsEl.classList.add('hidden'); return; }
+            const results = await fetchSuggestions(q);
+            renderSuggestions(results);
+        }, 250);
+
+        addressInput.addEventListener('input', debouncedSearch);
+
+        // hide suggestions when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!suggestionsEl.contains(e.target) && e.target !== addressInput) {
+                suggestionsEl.classList.add('hidden');
+            }
+        });
+
+        searchBtn.addEventListener('click', async () => {
+            const addr = addressInput.value.trim();
+            const pin = pinInput.value.trim();
+            const query = (addr && pin) ? `${addr} ${pin}` : (addr || pin);
+            if (!query) {
+                alert('Please enter an address or postal code to search.');
+                return;
+            }
+            const results = await fetchSuggestions(query, '');
+            if (results && results.length > 0) {
+                const top = results[0];
+                const display = top.display_name || top.title || `${top.lat}, ${top.lon}`;
+                addressInput.value = display;
+                if (!top.isLocal && top.address && top.address.postcode) pinInput.value = top.address.postcode;
+                placeMarker(top.lat, top.lon, display, { size: 40, zoom: 14 });
+                selectedInfo.innerText = `Found: ${display}`;
+                suggestionsEl.classList.add('hidden');
+            } else {
+                alert('No results found. Try a different query.');
+            }
+        });
+
+        locBtn.addEventListener('click', getAndShowCurrentLocation);
+
+        async function getAndShowCurrentLocation() {
+            if (!navigator.geolocation) { alert('Geolocation is not supported by your browser.'); return; }
+            locBtn.disabled = true;
+            locBtn.innerText = 'Locating...';
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const lat = pos.coords.latitude, lon = pos.coords.longitude;
+                placeMarker(lat, lon, 'Your location', { size: 40 });
+                const params = new URLSearchParams({ lat, lon, format: 'jsonv2', addressdetails: 1 });
+                try {
+                    const res = await fetch(`${NOMINATIM_REVERSE}?${params.toString()}`);
+                    const data = await res.json();
+                    if (data && data.display_name) {
+                        addressInput.value = data.display_name;
+                        if (data.address && data.address.postcode) pinInput.value = data.address.postcode;
+                        selectedInfo.innerText = `Current location: ${data.display_name}`;
+                    } else {
+                        selectedInfo.innerText = `Lat: ${lat.toFixed(5)}, Lon: ${lon.toFixed(5)}`;
+                    }
+                } catch (e) {
+                    console.error('Reverse geocode failed', e);
+                    selectedInfo.innerText = `Lat: ${lat.toFixed(5)}, Lon: ${lon.toFixed(5)}`;
+                } finally {
+                    locBtn.disabled = false;
+                    locBtn.innerText = 'Use my current location';
+                }
+            }, (err) => {
+                locBtn.disabled = false;
+                locBtn.innerText = 'Use my current location';
+                if (err.code === 1) {
+                    alert('Location permission denied. Please allow location access.');
+                } else {
+                    alert('Failed to get location: ' + err.message);
+                }
+            }, { enableHighAccuracy: true, timeout: 10000 });
+        }
+
+        // enter key triggers search
+        pinInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') searchBtn.click(); });
+        addressInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') searchBtn.click(); });
+
+        // Attempt to detect location on load (non-blocking)
+        (function tryInitialLocation() {
+            if (!navigator.geolocation) return;
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const lat = pos.coords.latitude, lon = pos.coords.longitude;
+                placeMarker(lat, lon, 'Your location', { size: 36 });
+                try {
+                    const params = new URLSearchParams({ lat, lon, format: 'jsonv2', addressdetails: 1 });
+                    const res = await fetch(`${NOMINATIM_REVERSE}?${params.toString()}`);
+                    const data = await res.json();
+                    if (data && data.display_name) {
+                        addressInput.value = data.display_name;
+                        if (data.address && data.address.postcode) pinInput.value = data.address.postcode;
+                        selectedInfo.innerText = `Detected: ${data.display_name}`;
+                    }
+                } catch (e) { /* ignore */ }
+            }, () => {/* ignore errors */ }, { timeout: 4000 });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="assets/css/index.css">
+  <link rel="stylesheet" href="assets/css/output.css">
+  <link rel="stylesheet" href="assets/css/styless.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="mobile.js"></script>
+  <title> Chic & Holland</title>
+
+  <!-- Global Font Import for Adorn Story Serif -->
+  <style>
+    /* * {
+      overflow-x: hidden;
+    } */
+
+    @font-face {
+      font-family: 'Adorn Story Serif';
+      src: url('assets/fonts/AdornStorySerif-Regular.woff2') format('woff2'),
+        url('assets/fonts/AdornStorySerif-Regular.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    .font-adornstoryserif {
+      font-family: 'Adorn Story Serif', 'Playfair Display', serif;
+    }
+  </style>
+
+</head>
+
+<body>
+
+
+  <!--NAV SECTION START HERE..-->
+  <div id="navbar-header"></div>
+  <!-- Other content -->
+  <script>
+    fetch('header.html')
+      .then(response => response.text())
+      .then(data => {
+        const navbarHeader = document.getElementById('navbar-header');
+        navbarHeader.innerHTML = data;
+
+        // Force reflow to ensure sticky positioning is applied
+        navbarHeader.offsetHeight; // Trigger reflow
+        navbarHeader.classList.add('sticky'); // Ensure sticky class is applied
+      })
+      .catch(error => console.error('Error loading navbar:', error));
+  </script>
+  <!--NAV SECTION END HERE..-->
+
+
+
+  <!-- section 1 start here -->
+  <section class="relative w-full h-screen md:h-[90vh] overflow-hidden">
+    <!-- Responsive Video -->
+    <video class="w-full h-full object-cover" autoplay loop muted playsinline
+      src="assets/videos/home-page1.mp4"></video>
+
+    <!-- Overlay Button -->
+    <a id="ctaButton" href="collection72-80.html" class="absolute bottom-6 left-1/2 -translate-x-1/2 
+  px-2 py-1 sm:px-3 sm:py-1.5 text-[10px] sm:text-xs 
+  text-white bg-black/40 hover:bg-black/60 backdrop-blur-sm 
+  border border-white/30 rounded-full transition-all duration-300 z-10">
+      VIEW THE COLLECTION
+    </a>
+
+
+  </section>
+  <!------ section 1 end here --------->
+
+
+
+  <!-- section 2 start here  -->
+  <style>
+    /* small custom CSS only for very-large screens (1600px+) if you don't have custom Tailwind breakpoints) */
+    @media (min-width: 1600px) {
+      .big-desktop\:text-6xl {
+        font-size: 3.5rem;
+        line-height: 1.05;
+      }
+
+      /* ~56px */
+      .big-desktop\:text-5xl {
+        font-size: 3rem;
+        line-height: 1.05;
+      }
+
+      /* ~48px */
+      .big-desktop\:py-4 {
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+      }
+
+      .big-desktop\:px-36 {
+        padding-left: 9rem;
+        padding-right: 9rem;
+      }
+
+      .big-desktop\:h-96 {
+        height: 24rem;
+      }
+
+      /* 384px, adjust if you want taller */
+      /* make the container wider on giant screens */
+      .big-desktop\:max-w-screen-3xl {
+        max-width: 1600px;
+      }
+    }
+
+    /* your existing style overrides */
+    .font-mysi {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .bg-muted {
+      background-color: #f1f5f9;
+    }
+
+    .text-muted-foreground {
+      color: #475569;
+    }
+  </style>
+
+  <div class="bg-muted px-6 sm:px-8 md:px-10 lg:px-16 xl:px-24 2xl:px-32 big-desktop:px-36 py-8">
+    <!-- use a wide container so large screens utilize available width -->
+    <div class="container mx-auto max-w-screen-2xl big-desktop:max-w-screen-3xl grid grid-cols-1 gap-6 md:grid-cols-3">
+
+      <!-- column 1 -->
+      <div class="flex flex-col gap-6">
+        <div class="space-y-2">
+          <h2
+            class="text-center font-adornstoryserif text-lg md:text-xl lg:text-2xl xl:text-3xl 2xl:text-4xl big-desktop:text-5xl big-desktop:py-4">
+            Timeless Elegance
+          </h2>
+          <p
+            class="px-6 text-center text-[12px] leading-7 text-gray-400 md:px-10 md:text-[14px] md:leading-8 2xl:px-14 2xl:text-[16px] 2xl:leading-7 big-desktop:px-20 big-desktop:text-[18px] big-desktop:leading-9">
+            Chic &amp; Holland's aim is to design and create dresses that will never go out of style - something that
+            our discerning customers will be able to enjoy and appreciate for many years to come.
+          </p>
+        </div>
+
+        <a href="/product/1153" class="block">
+          <div
+            class="relative h-[380px] md:h-[520px] lg:h-[600px] xl:h-[700px] 2xl:h-[820px] big-desktop:h-[900px] w-full">
+            <img alt="Picture of chic and holland dresses" loading="lazy" width="800" height="1200" decoding="async"
+              class="h-full w-full object-cover transition-opacity duration-300 rounded-sm"
+              src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/0C4A5453%20copy.jpg"
+              style="color: transparent;">
+          </div>
+        </a>
+      </div>
+
+      <!-- column 2 (middle) - image first on small, text first on large (you already used md:flex-col-reverse) -->
+      <div class="flex flex-col gap-6 md:flex-col-reverse">
+        <a href="/product/1150" class="block">
+          <div
+            class="relative h-[380px] md:h-[520px] lg:h-[600px] xl:h-[700px] 2xl:h-[820px] big-desktop:h-[900px] w-full">
+            <img alt="Picture of chic and holland dresses" loading="lazy" width="800" height="1200" decoding="async"
+              class="h-full w-full object-cover transition-opacity duration-300 rounded-sm"
+              src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/HF110537.jpg"
+              style="color: transparent;">
+          </div>
+        </a>
+
+        <div class="space-y-2">
+          <h2
+            class="text-center font-adornstoryserif text-lg md:text-xl lg:text-2xl xl:text-3xl 2xl:text-4xl big-desktop:text-5xl">
+            Truly Handmade
+          </h2>
+          <p
+            class="px-6 text-center text-[12px] leading-7 text-gray-400 md:px-10 md:text-[14px] md:leading-8 2xl:px-14 2xl:text-[16px] 2xl:leading-7 big-desktop:px-20 big-desktop:text-[18px] big-desktop:leading-9">
+            We believe ourselves to be the guardians of this craft! In an age when everything is being made by machines,
+            we chose to lovingly handcraft all of our garments at our own atelier.
+          </p>
+        </div>
+      </div>
+
+      <!-- column 3 -->
+      <div class="flex flex-col gap-6">
+        <div class="space-y-2">
+          <h2
+            class="text-center font-adornstoryserif text-lg md:text-xl lg:text-2xl xl:text-3xl 2xl:text-4xl big-desktop:text-5xl">
+            Crystals &amp; Embellishment
+          </h2>
+          <p
+            class="px-6 text-center text-[12px] leading-7 text-gray-400 md:px-10 md:text-[14px] md:leading-8 2xl:px-14 2xl:text-[16px] 2xl:leading-7 big-desktop:px-20 big-desktop:text-[18px] big-desktop:leading-9">
+            One of our signature elements is our obsession with crystals. Each dress uses several types of crystals and
+            beads, each using its own distinct language to communicate its purpose, to accentuate a curve, to tell you
+            its own story…
+          </p>
+        </div>
+
+        <a href="/product/1154" class="block">
+          <div
+            class="relative h-[380px] md:h-[520px] lg:h-[600px] xl:h-[700px] 2xl:h-[820px] big-desktop:h-[900px] w-full">
+            <img alt="Picture of chic and holland dresses" loading="lazy" width="800" height="1200" decoding="async"
+              class="h-full w-full object-cover transition-opacity duration-300 rounded-sm"
+              src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/0C4A5674%20copy.jpg"
+              style="color: transparent;">
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!----- section 2 end here---------->
+
+
+
+  <!-- section 3 Main Section -->
+  <section class="min-h-screen flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Hero Image with Overlay Text -->
+    <div class="relative w-full max-w-8xl mx-auto mb-8">
+      <img src="assets/images/section3-img/Chic-Holland-HC-S26-037.jpg"
+        class="w-full h-auto sm:h-[500px] object-fill rounded-lg ">
+      <div class="absolute inset-0 rounded-lg flex items-center justify-center">
+        <div class="text-center px-4 max-w-3xl">
+          <h1 class="text-4xl font-adornstoryserif sm:text-5xl lg:text-6xl font-bold mb-4 text-white drop-shadow-lg">
+            SS26 “300 Hours” Couture Collection
+          </h1>
+          <p class="text-lg font-adornstoryserif sm:text-xl font-bold  text-white  leading-relaxed">
+            Unveiled at Dubai Fashion Week
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Text -->
+    <div class="max-w-4xl mx-auto text-center mb-12 px-4">
+      <p class=" py-14  bg-[#F3F4F6] px-10               
+  text-center  text-[12px] leading-7 text-gray-400 
+
+  md:px-10 md:text-[14px] md:leading-10
+  2xl:px-14 2xl:text-[16px] 2xl:leading-6 
+  3xl:px-20 3xl:!leading-[32px] 
+  4xl:px-28 4xl:text-4xl 4xl:!leading-[40px]">
+        Chic & Holland unveiled its SS26 “300 Hours” couture collection at Dubai Fashion Week, celebrating a decade of
+        craftsmanship and artistry. Each look showcased our signature hand-embellished detailing, sculpted silhouettes,
+        and luxurious materials—brought to life by global muses on the runway. This milestone presentation marks our
+        expansion into the Middle East and reflects our commitment to timeless couture created with passion, precision,
+        and over 300 hours of dedicated craftsmanship.
+      </p>
+    </div>
+    <!-- Swiper Slider -->
+    <div class="swiper mySwiper max-w-6xl w-full px-4">
+      <div class="swiper-wrapper">
+
+        <!-- Slide 1 -->
+        <div class="swiper-slide">
+          <div class="relative group overflow-hidden shadow-lg transition-all duration-500">
+            <img src="assets/images/section3-img/HF110423A-(2).jpg"
+              class="w-full h-[580px] object-fill group-hover:scale-110 transition-transform duration-500">
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide">
+          <div class="relative group overflow-hidden shadow-lg transition-all duration-500">
+            <img src="assets/images/section3-img/HF110510A.jpg"
+              class="w-full h-auto object-fill group-hover:scale-110 transition-transform duration-500">
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide">
+          <div class="relative group overflow-hidden shadow-lg transition-all duration-500">
+            <img src="assets/images/section3-img/HF110575.jpg"
+              class="w-full h-auto object-fill group-hover:scale-110 transition-transform duration-500">
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="swiper-slide">
+          <div class="relative group overflow-hidden shadow-lg transition-all duration-500">
+            <img src="assets/images/section3-img/HF110529A-(2).jpg"
+              class="w-full h-auto object-fill group-hover:scale-110 transition-transform duration-500">
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="swiper-slide">
+          <div class="relative group overflow-hidden shadow-lg transition-all duration-500">
+            <img src="assets/images/section3-img/PH12012A.jpg"
+              class="w-full h-auto object-fill group-hover:scale-110 transition-transform duration-500">
+          </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="swiper-slide">
+          <div class="relative group overflow-hidden shadow-lg transition-all duration-500">
+            <img src="assets/images/section3-img/unnamed-(1).jpg"
+              class="w-full h-[580px] object-fill group-hover:scale-110 transition-transform duration-500">
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- Footer Accent -->
+    <div class="mt-12 w-full border-t border-gray-700 pt-8 text-center">
+      <p class="text-sm text-gray-500">
+        Celebrating a Decade of Timeless Couture
+      </p>
+    </div>
+  </section>
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    var swiper = new Swiper(".mySwiper", {
+      slidesPerView: 3,
+      spaceBetween: 1,
+      loop: true,
+      speed: 700,
+      autoplay: {
+        delay: 1500,
+        disableOnInteraction: false,
+      },
+      breakpoints: {
+        320: { slidesPerView: 1 },
+        640: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 }
+      }
+    });
+  </script>
+  <!-- section 3 end here  -->
+
+
+
+  <!-- section 4 start here -->
+  <style>
+    /* Updated to use Adorn Story Serif */
+    .font-mysi {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* Custom line-height for specific breakpoints as seen in the original code */
+    @media (min-width: 1792px) {
+
+      /* 3xl breakpoint */
+      .responsive-leading-3xl {
+        line-height: 26px !important;
+      }
+    }
+
+    @media (min-width: 2048px) {
+
+      /* 4xl breakpoint */
+      .responsive-leading-4xl {
+        line-height: 29px;
+      }
+    }
+
+    /* ✅ NEW ANIMATION: Fade in and Slide Up */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(20px);
+      /* Start 20px neeche se */
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in-up.animate {
+      opacity: 1;
+      transform: translateY(0);
+      /* Apni original position par aa jayega */
+    }
+
+    /* Optional delay class (maine video par lagaya hai) */
+    .animation-delay-200 {
+      transition-delay: 0.2s;
+      /* 200ms delay */
+    }
+  </style>
+  <div class="bg-white">
+    <div class="py-8">
+      <div class="flex w-full flex-col mx-auto items-center gap-2 md:flex-row md:justify-between relative"
+        id="animated-section">
+
+        <div class="w-full md:w-1/2 fade-in-up">
+          <div class="flex flex-col items-center justify-center bg-gray-100 px-4 py-2 md:px-5 md:py-4">
+            <h2 class="mb-2 text-center font-adornstoryserif 
+  text-3xl md:text-4xl 2xl:text-5xl 3xl:text-6xl 4xl:text-7xl 4xl:py-2">
+              “300 HOURS”
+            </h2>
+
+            <p
+              class="p-2 text-center font-mysi text-xs leading-tight text-gray-700 md:w-full md:px-6 md:text-base md:leading-5 2xl:text-xl 2xl:leading-5 3xl:px-6 3xl:text-3xl responsive-leading-3xl 4xl:px-14 4xl:text-3xl responsive-leading-4xl">
+              TIME IS THE RAREST LUXURY—AND IN 300 HOURS,<br>
+              CHIC &amp; HOLLAND CAPTURES, STITCHES, AND CRAFTS IT INTO WEARABLE ART. THIS COUTURE
+              COLLECTION IS A
+              HOMAGE TO THE SILENT HOURS BEHIND EVERY MASTERPIECE, WHERE HANDS WORK WITH REVERENCE,
+              CRYSTALS ARE SEWN
+              WITH PRECISION, AND EVERY BEAD IS A HEARTBEAT. EACH GOWN IS THE RESULT OF OVER 300 HOURS OF
+              METICULOUS
+              CRAFTSMANSHIP, WHERE NO DETAIL IS OVERLOOKED. DELICATE HAND-EMBROIDERY, LAYERED DRAPERY,
+              SCULPTED BODICES,
+              AND GLISTENING EMBELLISHMENTS COME TOGETHER IN HARMONY, CREATING SILHOUETTES THAT FEEL BOTH
+              REGAL AND
+              ETHEREAL. 300 HOURS IS MORE THAN A NUMBER—IT’S A PHILOSOPHY. IT IS A TESTAMENT TO THE
+              ARTISANS WHO BRING
+              THESE CREATIONS TO LIFE, AND TO THE WOMEN WHO WEAR THEM WITH GRACE, PURPOSE, AND QUIET
+              POWER.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex w-full items-center justify-center md:w-1/2 fade-in-up animation-delay-200">
+          <video class="h-full w-full object-cover p-0 md:h-[30%] md:max-w-[50%]" autoplay loop muted playsinline
+            preload="metadata" src="assets/videos/compressvideo-homepage/section-3.mp4"></video>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Scroll-triggered animation using Intersection Observer - Repeats every time
+    const observerOptions = {
+      threshold: 0.1, // Trigger when 10% of the section is visible
+      rootMargin: '0px 0px -50px 0px' // Trigger a bit before it comes into view
+    };
+
+    // ✅ JAVASCRIPT Change: Nayi class ko target kiya hai
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        // Dono elements ko '.fade-in-up' se select karein
+        const animatedElements = entry.target.querySelectorAll('.fade-in-up');
+
+        if (entry.isIntersecting) {
+          // Add animate class when in view
+          animatedElements.forEach(el => {
+            el.classList.add('animate');
+          });
+        } else {
+          // Remove animate class when out of view, so it can animate again
+          animatedElements.forEach(el => {
+            el.classList.remove('animate');
+          });
+        }
+      });
+    }, observerOptions);
+
+    // Observe the section
+    document.addEventListener('DOMContentLoaded', () => {
+      const section = document.getElementById('animated-section');
+      if (section) {
+        observer.observe(section);
+      }
+    });
+  </script>
+  <!----- section 4 end here ---------->
+
+
+
+
+  <!-- section 5 start here-->
+  <div class="bg-white">
+    <div class="flex flex-col gap-4 py-8">
+      <div class="flex flex-col items-center">
+        <h2 class="font-adornstoryserif text-2xl md:text-3xl 2xl:text-3xl 3xl:text-5xl 4xl:text-6xl">
+          300 HOURS
+        </h2>
+        <p class="font-adornstoryserif text-base md:text-lg 2xl:text-lg 3xl:text-xl 4xl:text-3xl">
+          COUTURE 2025/26
+        </p>
+      </div>
+
+      <!-- video row -->
+      <div class="flex flex-row items-center justify-center  overflow-x-auto whitespace-nowrap scrollbar-hide">
+        <a href="collection72-80.html">
+          <video class="w-[300px] md:w-[350px] lg:w-[400px] object-cover" loop muted autoplay playsinline
+            src="assets/videos/homevideochicanholland/section-4a.mp4"></video>
+        </a>
+        <a href="collection72-80.html">
+          <video class="w-[300px] md:w-[350px] lg:w-[400px] object-cover" loop muted autoplay playsinline
+            src="assets/videos/homevideochicanholland/section-4b.mp4"></video>
+        </a>
+        <a href="collection72-80.html">
+          <video class="w-[300px] md:w-[350px] lg:w-[400px] object-cover" loop muted autoplay playsinline
+            src="assets/videos/homevideochicanholland/section-4c.mp4"></video>
+        </a>
+        <a href="collection72-80.html">
+          <video class="w-[300px] md:w-[350px] lg:w-[400px] object-cover" loop muted autoplay playsinline
+            src="assets/videos/homevideochicanholland/section-4d.mp4"></video>
+        </a>
+      </div>
+    </div>
+  </div>
+  <!----- section 5 end here ---------->
+
+
+
+
+  <!-- section 6 start here -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400&display=swap');
+
+    /* Updated to use Adorn Story Serif with fallback */
+    .font-adornstoryserif {
+      font-family: 'Adorn Story Serif', 'Playfair Display', serif;
+    }
+
+    .font-mysi {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 300;
+    }
+
+    /* Custom scrollbar for webkit browsers */
+    .carousel-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Hide scrollbar for all browsers */
+    .carousel-container {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+  <div class="bg-white">
+    <div class="flex flex-col gap-4 py-8">
+      <div class="flex flex-col items-center mb-6">
+        <h2 class="font-adornstoryserif text-2xl md:text-3xl 2xl:text-3xl 3xl:text-5xl 4xl:text-6xl">Editorial
+          Campaign
+        </h2>
+        <p class="font-adornstoryserif text-lg md:text-xl 2xl:text-xl 3xl:text-3xl 4xl:text-5xl">AS SEEN ON SOCIAL MEDIA
+        </p>
+      </div>
+      <div class="w-full">
+        <div class="relative" role="region" aria-roledescription="carousel">
+          <!-- Carousel Navigation Buttons -->
+          <button id="prevBtn"
+            class="absolute left-2 top-1/2 transform -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-gray-800 rounded-full p-2 shadow-md transition-all duration-300 opacity-0 group-hover:opacity-100"
+            aria-label="Previous image">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button id="nextBtn"
+            class="absolute right-2 top-1/2 transform -translate-y-1/2 z-10 bg-white/80 hover:bg-white text-gray-800 rounded-full p-2 shadow-md transition-all duration-300 opacity-0 group-hover:opacity-100"
+            aria-label="Next image">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <div class="overflow-hidden carousel-container group">
+            <div id="carouselTrack" class="flex transition-transform duration-700 ease-in-out">
+              <!-- Slide 1 -->
+              <div role="group" aria-roledescription="slide"
+                class="min-w-0 shrink-0 grow-0 basis-full cursor-pointer pl-0.5 md:basis-1/3 md:pl-1 lg:basis-1/4">
+                <div class="overflow-hidden ">
+                  <div class="relative h-full w-full">
+                    <img alt="Picture of chic and holland dresses" loading="lazy" width="400" height="600"
+                      decoding="async"
+                      class="h-full w-full max-w-full object-cover transition-all duration-500 hover:scale-105"
+                      src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/HF110456.jpg">
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 2 -->
+              <div role="group" aria-roledescription="slide"
+                class="min-w-0 shrink-0 grow-0 basis-full cursor-pointer pl-0.5 md:basis-1/3 md:pl-1 lg:basis-1/4">
+                <div class="overflow-hidden ">
+                  <div class="relative h-full w-full">
+                    <img alt="Picture of chic and holland dresses" loading="lazy" width="400" height="600"
+                      decoding="async"
+                      class="h-full w-full max-w-full object-cover transition-all duration-500 hover:scale-105"
+                      src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/HF110458.jpg">
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 3 -->
+              <div role="group" aria-roledescription="slide"
+                class="min-w-0 shrink-0 grow-0 basis-full cursor-pointer pl-0.5 md:basis-1/3 md:pl-1 lg:basis-1/4">
+                <div class="overflow-hidden ">
+                  <div class="relative h-full w-full">
+                    <img alt="Picture of chic and holland dresses" loading="lazy" width="400" height="600"
+                      decoding="async"
+                      class="h-full w-full max-w-full object-cover transition-all duration-500 hover:scale-105"
+                      src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/HF110502.jpg">
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 4 -->
+              <div role="group" aria-roledescription="slide"
+                class="min-w-0 shrink-0 grow-0 basis-full cursor-pointer pl-0.5 md:basis-1/3 md:pl-1 lg:basis-1/4">
+                <div class="overflow-hidden ">
+                  <div class="relative h-full w-full">
+                    <img alt="Picture of chic and holland dresses" loading="lazy" width="400" height="600"
+                      decoding="async"
+                      class="h-full w-full max-w-full object-cover transition-all duration-500 hover:scale-105"
+                      src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/HF110547.jpg">
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 5 -->
+              <div role="group" aria-roledescription="slide"
+                class="min-w-0 shrink-0 grow-0 basis-full cursor-pointer pl-0.5 md:basis-1/3 md:pl-1 lg:basis-1/4">
+                <div class="overflow-hidden ">
+                  <div class="relative h-full w-full">
+                    <img alt="Picture of chic and holland dresses" loading="lazy" width="400" height="600"
+                      decoding="async"
+                      class="h-full w-full max-w-full object-cover transition-all duration-500 hover:scale-105"
+                      src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/HF110555.jpg">
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 6 -->
+              <div role="group" aria-roledescription="slide"
+                class="min-w-0 shrink-0 grow-0 basis-full cursor-pointer pl-0.5 md:basis-1/3 md:pl-1 lg:basis-1/4">
+                <div class="overflow-hidden ">
+                  <div class="relative h-full w-full">
+                    <img alt="Picture of chic and holland dresses" loading="lazy" width="400" height="600"
+                      decoding="async"
+                      class="h-full w-full max-w-full object-cover transition-all duration-500 hover:scale-105"
+                      src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/HF110557.jpg">
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 7 -->
+              <div role="group" aria-roledescription="slide"
+                class="min-w-0 shrink-0 grow-0 basis-full cursor-pointer pl-0.5 md:basis-1/3 md:pl-1 lg:basis-1/4">
+                <div class="overflow-hidden ">
+                  <div class="relative h-full w-full">
+                    <img alt="Picture of chic and holland dresses" loading="lazy" width="400" height="600"
+                      decoding="async"
+                      class="h-full w-full max-w-full object-cover transition-all duration-500 hover:scale-105"
+                      src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/HF110562.jpg">
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 8 -->
+              <div role="group" aria-roledescription="slide"
+                class="min-w-0 shrink-0 grow-0 basis-full cursor-pointer pl-0.5 md:basis-1/3 md:pl-1 lg:basis-1/4">
+                <div class="overflow-hidden ">
+                  <div class="relative h-full w-full">
+                    <img alt="Picture of chic and holland dresses" loading="lazy" width="400" height="600"
+                      decoding="async"
+                      class="h-full w-full max-w-full object-cover transition-all duration-500 hover:scale-105"
+                      src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/PH120103.jpg">
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 9 -->
+              <div role="group" aria-roledescription="slide"
+                class="min-w-0 shrink-0 grow-0 basis-full cursor-pointer pl-0.5 md:basis-1/3 md:pl-1 lg:basis-1/4">
+                <div class="overflow-hidden ">
+                  <div class="relative h-full w-full">
+                    <img alt="Picture of chic and holland dresses" loading="lazy" width="400" height="600"
+                      decoding="async"
+                      class="h-full w-full max-w-full object-cover transition-all duration-500 hover:scale-105"
+                      src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/PH120114.jpg">
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 10 -->
+              <div role="group" aria-roledescription="slide"
+                class="min-w-0 shrink-0 grow-0 basis-full cursor-pointer pl-0.5 md:basis-1/3 md:pl-1 lg:basis-1/4">
+                <div class="overflow-hidden ">
+                  <div class="relative h-full w-full">
+                    <img alt="Picture of chic and holland dresses" loading="lazy" width="400" height="600"
+                      decoding="async"
+                      class="h-full w-full max-w-full object-cover transition-all duration-500 hover:scale-105"
+                      src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/PH120116.jpg">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Carousel Indicators -->
+          <div class="flex justify-center mt-4 space-x-2">
+            <button
+              class="carousel-indicator w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors duration-300"
+              data-index="0" aria-label="Go to slide 1"></button>
+            <button
+              class="carousel-indicator w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors duration-300"
+              data-index="1" aria-label="Go to slide 2"></button>
+            <button
+              class="carousel-indicator w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors duration-300"
+              data-index="2" aria-label="Go to slide 3"></button>
+            <button
+              class="carousel-indicator w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors duration-300"
+              data-index="3" aria-label="Go to slide 4"></button>
+            <button
+              class="carousel-indicator w-3 h-3 rounded-full bg-gray-300 hover:bg-gray-400 transition-colors duration-300"
+              data-index="4" aria-label="Go to slide 5"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const carouselTrack = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const indicators = document.querySelectorAll('.carousel-indicator');
+        const carouselContainer = document.querySelector('.carousel-container');
+        let currentIndex = 0;
+        const totalSlides = 10; // Total number of slides
+        let slidesPerView = 1; // Default for mobile
+        let autoSlideInterval; // Interval for auto-slide
+        const autoSlideDelay = 3000; // 3 seconds delay
+
+        // Function to update slides per view based on screen size
+        function updateSlidesPerView() {
+          if (window.innerWidth >= 1024) {
+            slidesPerView = 4; // lg screens
+          } else if (window.innerWidth >= 768) {
+            slidesPerView = 3; // md screens
+          } else {
+            slidesPerView = 1; // mobile
+          }
+        }
+
+        // Function to start auto-slide
+        function startAutoSlide() {
+          // avoid multiple intervals
+          stopAutoSlide();
+          autoSlideInterval = setInterval(() => {
+            if (currentIndex < totalSlides - slidesPerView) {
+              currentIndex++;
+            } else {
+              currentIndex = 0; // Loop back to start
+            }
+            updateCarousel();
+          }, autoSlideDelay);
+        }
+
+        // Function to stop auto-slide
+        function stopAutoSlide() {
+          if (autoSlideInterval) {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = null;
+          }
+        }
+
+        // Initialize
+        updateSlidesPerView();
+        updateCarousel();
+        startAutoSlide(); // Start auto-slide initially
+
+        // Update on window resize
+        window.addEventListener('resize', function () {
+          updateSlidesPerView();
+          // Adjust currentIndex if necessary to prevent overflow
+          if (currentIndex > totalSlides - slidesPerView) {
+            currentIndex = Math.max(0, totalSlides - slidesPerView);
+          }
+          updateCarousel();
+        });
+
+        // Previous button click
+        prevBtn.addEventListener('click', function () {
+          stopAutoSlide(); // Pause on interaction
+          if (currentIndex > 0) {
+            currentIndex--;
+            updateCarousel();
+          }
+          // Resume after a delay
+          setTimeout(startAutoSlide, autoSlideDelay);
+        });
+
+        // Next button click
+        nextBtn.addEventListener('click', function () {
+          stopAutoSlide(); // Pause on interaction
+          if (currentIndex < totalSlides - slidesPerView) {
+            currentIndex++;
+          } else {
+            currentIndex = 0; // Loop back
+          }
+          updateCarousel();
+          // Resume after a delay
+          setTimeout(startAutoSlide, autoSlideDelay);
+        });
+
+        // Indicator clicks
+        indicators.forEach(indicator => {
+          indicator.addEventListener('click', function () {
+            stopAutoSlide(); // Pause on interaction
+            currentIndex = parseInt(this.getAttribute('data-index'));
+            // Adjust if beyond visible slides
+            if (currentIndex > totalSlides - slidesPerView) {
+              currentIndex = totalSlides - slidesPerView;
+            }
+            updateCarousel();
+            // Resume after a delay
+            setTimeout(startAutoSlide, autoSlideDelay);
+          });
+        });
+
+        // NOTE: Hover no longer pauses the carousel.
+        // We keep hover-only visibility of buttons (separate feature) below if desired,
+        // but it won't stop auto-slide.
+
+        // Touch/swipe support for mobile - pause on swipe
+        let startX = 0;
+        let endX = 0;
+        carouselContainer.addEventListener('touchstart', function (e) {
+          // stop auto-slide while user is touching (for better UX on mobile)
+          stopAutoSlide();
+          startX = e.touches[0].clientX;
+        });
+        carouselContainer.addEventListener('touchend', function (e) {
+          endX = e.changedTouches[0].clientX;
+          handleSwipe();
+          // Resume after a delay
+          setTimeout(startAutoSlide, autoSlideDelay);
+        });
+        function handleSwipe() {
+          const swipeThreshold = 50;
+          if (startX - endX > swipeThreshold) {
+            // Swipe left - next
+            if (currentIndex < totalSlides - slidesPerView) {
+              currentIndex++;
+            } else {
+              currentIndex = 0; // Loop back
+            }
+          } else if (endX - startX > swipeThreshold) {
+            // Swipe right - previous
+            if (currentIndex > 0) {
+              currentIndex--;
+            } else {
+              currentIndex = totalSlides - slidesPerView; // Loop to end
+            }
+          }
+          updateCarousel();
+        }
+
+        // Update carousel position and indicators
+        function updateCarousel() {
+          // Calculate the translateX value based on current index and slides per view
+          const translateXValue = -(currentIndex * (100 / slidesPerView));
+          carouselTrack.style.transform = `translateX(${translateXValue}%)`;
+          // Update active indicator (capped to available indicators)
+          const maxIndicator = indicators.length - 1;
+          const activeIndicatorIndex = Math.min(currentIndex, maxIndicator);
+          indicators.forEach((indicator, index) => {
+            if (index === activeIndicatorIndex) {
+              indicator.classList.remove('bg-gray-300');
+              indicator.classList.add('bg-gray-700');
+            } else {
+              indicator.classList.remove('bg-gray-700');
+              indicator.classList.add('bg-gray-300');
+            }
+          });
+          // Show/hide navigation buttons based on position
+          prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+          prevBtn.disabled = currentIndex === 0;
+          nextBtn.style.opacity = currentIndex >= totalSlides - slidesPerView ? '0.5' : '1';
+          nextBtn.disabled = currentIndex >= totalSlides - slidesPerView;
+        }
+
+        // Show navigation buttons on hover (this only affects button visibility; it won't pause)
+        carouselContainer.addEventListener('mouseenter', function () {
+          prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+          nextBtn.style.opacity = currentIndex >= totalSlides - slidesPerView ? '0.5' : '1';
+        });
+        carouselContainer.addEventListener('mouseleave', function () {
+          prevBtn.style.opacity = '0';
+          nextBtn.style.opacity = '0';
+        });
+      });
+    </script>
+
+  </div>
+  <!------ section 6 end here--------->
+
+
+
+
+  <!-- section 7  start here -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400&display=swap');
+
+    .font-adornstoryserif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-mysi {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 300;
+    }
+
+    /* Custom styles for video section */
+    .video-container {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.4) 100%);
+      z-index: 1;
+    }
+
+    /* Animation for the CTA button */
+    @keyframes pulse-glow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+      }
+    }
+
+    .pulse-button {
+      animation: pulse-glow 2s infinite;
+    }
+  </style>
+  <div class="bg-white">
+    <div class="relative flex w-full flex-col gap-4 py-8">
+      <div class="flex flex-col items-center z-10 relative">
+        <h2
+          class="font-adornstoryserif text-2xl md:text-3xl 2xl:text-3xl 3xl:text-5xl 4xl:text-6xl text-gray-500 drop-shadow-md">
+          300 HOURS</h2>
+        <p
+          class="font-adornstoryserif text-lg md:text-xl 2xl:text-xl 3xl:text-3xl 4xl:text-5xl text-gray-500 drop-shadow-md">
+          PROM
+          2025/26</p>
+      </div>
+
+      <div class="h-auto md:h-screen video-container">
+        <video muted autoplay loop src="assets/videos/compressvideo-homepage/section-6.mp4"></video>
+      </div>
+
+      <!-- CTA Button -->
+      <a id="ctaButton" class="absolute bottom-14 left-1/2 -translate-x-1/2 
+           px-3 py-2                 /* smaller padding */
+           text-[10px] md:text-sm    /* smaller font size */
+           3xl:text-xl 4xl:text-2xl  /* reduced big-screen sizes */
+           text-white 
+           bg-black/40 hover:bg-black/60 
+           backdrop-blur-sm 
+           border border-white/30 
+           rounded-full 
+           transition-all duration-300 
+           pulse-button z-10" href="collection92-82.html">
+        VIEW THE COLLECTION
+      </a>
+
+    </div>
+  </div>
+  <!----- section 7 end here---------->
+
+
+
+
+  <!-- section 8 start here-->
+  <style>
+    /* Updated to use Adorn Story Serif with fallback */
+    .font-adornstoryserif {
+      font-family: 'Adorn Story Serif', 'Playfair Display', serif;
+    }
+
+    .font-mysi {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ✅ NEW ANIMATION: Fade in and Slide Up */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(20px);
+      /* Thoda neeche se start hoga */
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in-up.animate {
+      opacity: 1;
+      transform: translateY(0);
+      /* Wapas apni jagah aa jayega */
+    }
+
+    /* Ek delay class (Text ko thoda late laane ke liye) */
+    .animation-delay-200 {
+      transition-delay: 0.2s;
+      /* 200ms delay */
+    }
+  </style>
+  <div class="bg-gray-100">
+    <div class="bg-gray-200 px-12 py-8">
+      <div
+        class="container mx-auto px-4 flex flex-col items-center gap-4 md:flex-row md:justify-between md:gap-44 relative"
+        id="animated-section-2">
+
+        <div class="flex-1 w-full fade-in-up">
+          <a href="/product/1201">
+            <div class="relative h-full rounded-2xl overflow-hidden w-full">
+              <img alt="Picture of chic and holland dresses" loading="lazy" decoding="async"
+                class="h-auto w-full object-cover transition-opacity duration-300 rounded-lg shadow-md"
+                src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/homepage/PH120116B.jpg" />
+            </div>
+          </a>
+        </div>
+
+        <div class="flex flex-1 flex-col items-center justify-center gap-2 text-center fade-in-up animation-delay-200">
+          <h2 class="font-adornstoryserif text-2xl md:text-2xl 2xl:text-3xl 3xl:text-5xl 4xl:py-3 4xl:text-6xl">
+            Find A Nearest Store Now
+          </h2>
+          <p
+            class="font-mysi text-gray-600 md:px-5 md:text-lg md:leading-5 2xl:px-4 2xl:text-xl 3xl:text-4xl 4xl:px-6 4xl:text-4xl">
+            Chic & Holland is also available in many stores around the world and has more than 100
+            authorized retailers
+            within 25 countries carrying the brand across Europe, USA, Canada, Australia, Mexico, Puerto
+            Ricco and UK.
+          </p>
+          <a class="4xl:py-4 mt-4" href="/contact-us">
+            <button
+              class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-black text-white  h-10 px-4 py-2 font-adornstoryserif md:mt-3 3xl:mt-4 3xl:text-lg 4xl:px-5 4xl:py-5 4xl:text-3xl shadow-md">
+              Contact Us
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Add hover effect to the button (Yeh pehle jaisa hi hai)
+        const button = document.querySelector('button');
+        if (button) {
+          button.addEventListener('mouseenter', function () {
+            this.classList.add('shadow-lg', 'transform', 'scale-105');
+          });
+
+          button.addEventListener('mouseleave', function () {
+            this.classList.remove('shadow-lg', 'transform', 'scale-105');
+          });
+        }
+
+        // Add click tracking for analytics (example) (Yeh pehle jaisa hi hai)
+        const links = document.querySelectorAll('a');
+        links.forEach(link => {
+          link.addEventListener('click', function (e) {
+            console.log(`Link clicked: ${this.href}`);
+            // Here you would typically send data to your analytics service
+          });
+        });
+
+        // Scroll-triggered animation using Intersection Observer - Repeats every time
+        const observerOptions = {
+          threshold: 0.1, // Trigger when 10% of the section is visible
+          rootMargin: '0px 0px -50px 0px' // Trigger a bit before it comes into view
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            // ✅ JAVASCRIPT Change: Nayi class ko target kiya hai
+            const animatedElements = entry.target.querySelectorAll('.fade-in-up');
+
+            if (entry.isIntersecting) {
+              // Add animate class when in view
+              animatedElements.forEach(el => {
+                el.classList.add('animate');
+              });
+            } else {
+              // Remove animate class when out of view, so it can animate again
+              animatedElements.forEach(el => {
+                el.classList.remove('animate');
+              });
+            }
+          });
+        }, observerOptions);
+
+        // Observe the section
+        const section = document.getElementById('animated-section-2');
+        if (section) {
+          observer.observe(section);
+        }
+      });
+    </script>
+  </div>
+  <!----- section 8 end here---------->
+
+
+
+
+  <!-- section 9 start here-->
+    <div class="bg-white relative w-full overflow-hidden">
+      <div class="flex flex-col items-center py-6 md:py-8 lg:py-10">
+        <h2 class="font-adornstoryserif text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-gray-800">300 HOURS</h2>
+        <p class="font-adornstoryserif text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-600 mt-2">BRIDAL 2025/26</p>
+      </div>
+      <div class="relative w-full">
+        <video autoplay muted loop class="w-full h-auto sm:h-[70vh] md-auto object-cover"
+          src="assets/videos/homevideochicanholland/section-8.mp4"></video>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/30"></div>
+
+        <a id="ctaButton" class="absolute bottom-4 left-1/2 -translate-x-1/2 
+            px-4 py-2 text-[10px] md:text-sm 3xl:text-xl 4xl:text-2xl 
+            text-white bg-black/40 hover:bg-black/60 backdrop-blur-sm 
+            border border-white/30 rounded-full transition-all duration-300 
+            pulse-button z-10" href="collection71-84.html">
+          VIEW THE COLLECTION
+        </a>
+
+
+
+
+      </div>
+    </div>
+  <!----- section 9 end here-------->
+
+
+
+
+  <!--NAV SECTION START HERE..-->
+  <div id="footer-new"></div>
+  <!-- Other content -->
+
+  <script>
+    fetch('footer.html')
+      .then(response => response.text())
+      .then(data => {
+        const footer = document.getElementById('footer-new');
+        footer.innerHTML = data;
+
+        // Force reflow to ensure sticky positioning is applied
+        footer.offsetHeight; // Trigger reflow
+        footer.classList.add('sticky'); // Ensure sticky class is applied
+      })
+      .catch(error => console.error('Error loading navbar:', error));
+  </script>
+  <!--NAV SECTION END HERE..-->
+
+</body>
+
+</html>

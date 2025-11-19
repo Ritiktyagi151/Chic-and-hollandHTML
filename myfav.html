@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites</title>
+    <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet" href="assets/css/styless.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Minimal local styles for the favorites count widget */
+        #favorites-count {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .75rem 1rem;
+            border-radius: .75rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            background: white;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        /* Floating sidebar on large screens */
+        .favorites-sidebar {
+            position: sticky;
+            top: 120px;
+        }
+
+        /* Mobile badge */
+        #favorites-badge {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 60;
+            display: none;
+        }
+
+        /* show badge on small screens */
+        @media (max-width: 767px) {
+            #favorites-badge { display: block; }
+            .favorites-sidebar { display: none; }
+        }
+
+        /* show sidebar on medium+ screens */
+        @media (min-width: 768px) {
+            #favorites-badge { display: none; }
+            .favorites-sidebar { display: block; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-header"></div>
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                const navbarHeader = document.getElementById('navbar-header');
+                navbarHeader.innerHTML = data;
+                navbarHeader.offsetHeight; // Trigger reflow
+                navbarHeader.classList.add('sticky');
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+
+    <div class="bg-gray-50 md:mt-24">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex items-start justify-between gap-6">
+                <div class="flex-1">
+                    <div
+                        class="inline-flex h-12 w-full items-center justify-center whitespace-nowrap rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-slate-50 shadow-sm transition-colors hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-700 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                        disabled type="button"> Select Products to Enquire </div>
+
+                    <div id="favoritesContent" class="mt-8"></div>
+                </div>
+
+                <!-- Sidebar count (visible on md+) -->
+                <div class="favorites-sidebar hidden md:block w-56">
+                    <div id="favorites-count" class="">
+                        <div class="flex-shrink-0">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 21s-7.5-4.35-9.25-7.125C1.38 11.8 3.1 7 7 7c2.1 0 3 1 5 3 2-2 2.9-3 5-3 3.9 0 5.62 4.8 4.25 6.875C19.5 16.65 12 21 12 21z" stroke="#111827" stroke-width="0" fill="#111827"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-sm text-slate-500">Favorites</div>
+                            <div id="favorites-count-number" class="text-2xl font-semibold text-slate-900">0</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-sm text-slate-600">
+                        <p id="favorites-count-text">You have <span class="font-medium" id="favorites-count-inline">0</span> saved item(s)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile floating badge (visible on small screens) -->
+    <div id="favorites-badge" class="">
+        <div id="favorites-count-badge" class="bg-black text-white px-3 py-2 rounded-full shadow-lg flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21s-7.5-4.35-9.25-7.125C1.38 11.8 3.1 7 7 7c2.1 0 3 1 5 3 2-2 2.9-3 5-3 3.9 0 5.62 4.8 4.25 6.875C19.5 16.65 12 21 12 21z" fill="#ffffff"/>
+            </svg>
+            <span id="favorites-badge-number" class="font-semibold">0</span>
+        </div>
+    </div>
+
+    <div id="footer-new"></div>
+    <script>
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                const footer = document.getElementById('footer-new');
+                footer.innerHTML = data;
+                footer.offsetHeight; // Trigger reflow
+                footer.classList.add('sticky');
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+
+    <script>
+        /***********************
+         * Config / placeholders
+         ***********************/
+        const PLACEHOLDER_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">' +
+            '<rect width="100%" height="100%" fill="#EFEFEF"/>' +
+            '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#999" font-size="24">No image</text>' +
+            '</svg>'
+        );
+        let allProducts = [];
+        let favorites = []; // will hold full product objects
+
+        /***********************
+         * Utility functions
+         ***********************/
+        function safeImage(src) {
+            return src && typeof src === 'string' ? src : PLACEHOLDER_SVG;
+        }
+
+        /**
+         * Update the favorites count UI in all places
+         */
+        function updateFavoritesCountUI() {
+            const count = favorites.length || 0;
+
+            // Sidebar count
+            const sidebarNumber = document.getElementById('favorites-count-number');
+            const inlineText = document.getElementById('favorites-count-inline');
+            if (sidebarNumber) sidebarNumber.textContent = count;
+            if (inlineText) inlineText.textContent = count;
+
+            // Mobile badge
+            const badgeNumber = document.getElementById('favorites-badge-number');
+            if (badgeNumber) badgeNumber.textContent = count;
+
+            // Header wishlist badge (from header.html)
+            const headerBadge = document.querySelector('.desktop-wishlist-badge');
+            if (headerBadge) headerBadge.textContent = count;
+
+            // Additional accessible text (optional)
+            const countText = document.getElementById('favorites-count-text');
+            if (countText) {
+                countText.innerHTML = `You have <span class="font-medium" id="favorites-count-inline-2">${count}</span> saved item${count === 1 ? '' : 's'}`;
+            }
+        }
+
+        /**
+         * Removes an item from favorites and re-renders the list
+         */
+        function removeFromFavorites(productId) {
+            // 1. Get current favorite IDs from localStorage
+            let currentFavoriteIds = JSON.parse(localStorage.getItem('favorites') || '[]');
+
+            // 2. Filter out the product to be removed
+            currentFavoriteIds = currentFavoriteIds.filter(id => id !== productId);
+
+            // 3. Save the updated list back to localStorage
+            localStorage.setItem('favorites', JSON.stringify(currentFavoriteIds));
+
+            // 4. Update the global 'favorites' (product objects) array in this script
+            favorites = favorites.filter(product => product.id !== productId);
+
+            // 5. Re-render the favorites list and update counts
+            renderFavorites();
+            updateFavoritesCountUI();
+        }
+
+        /***********************
+         * Rendering functions
+         ***********************/
+        function renderFavorites() {
+            const container = document.getElementById('favoritesContent');
+
+            if (favorites.length === 0) {
+                container.innerHTML = `
+                    <div class="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
+                        <h2 class="text-2xl font-semibold text-slate-800">No favorites yet</h2>
+                        <p class="max-w-md text-slate-500">
+                            Add products to your favorites by clicking the heart icon on any product page.
+                        </p>
+                    </div>
+                `;
+                updateFavoritesCountUI();
+                return;
+            }
+
+            let html = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">';
+
+            favorites.forEach(product => {
+                const imgSrc = product.mainImage || (product.thumbnails && product.thumbnails[0]) || PLACEHOLDER_SVG;
+                const title = product.title || product.name || product.id;
+
+                html += `
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+                        <div class="relative">
+                            <img src="${safeImage(imgSrc)}" alt="${title}" class="w-full aspect-[4/5] object-cover">
+                            
+                            <span class="absolute top-2 right-2 bg-black text-white text-xs font-semibold px-2 py-1 rounded">
+                                ${product.id}
+                            </span>
+                            
+                            <button class="absolute top-2 left-2 w-8 h-8 bg-white rounded-full border border-gray-300 shadow-sm flex items-center justify-center focus:outline-none"
+                                    title="Remove from favorites"
+                                    onclick="removeFromFavorites('${product.id}')">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M6 6 L18 18 M6 18 L18 6" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="p-4 flex flex-col gap-2">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-semibold text-slate-900">${escapeHtml(title)}</h3>
+                                <div class="text-sm text-slate-500">${product.price ? product.price : ''}</div>
+                            </div>
+                            <p class="text-sm text-slate-600">${product.shortDescription ? product.shortDescription : ''}</p>
+                        </div>
+                        
+                        <button 
+                            onclick="removeFromFavorites('${product.id}')"
+                            class="w-full bg-red-600 text-white py-3 px-4 text-sm font-medium hover:bg-red-700 transition-colors mt-auto">
+                            Remove from Favorites
+                        </button>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            container.innerHTML = html;
+            updateFavoritesCountUI();
+        }
+
+        /***********************
+         * Utility: basic escaping for output
+         ***********************/
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /***********************
+         * Fetch JSON & init
+         ***********************/
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load favorite IDs from localStorage
+            const favoriteIds = JSON.parse(localStorage.getItem('favorites') || '[]');
+
+            fetch('products.json')
+                .then(res => {
+                    if (!res.ok) throw new Error('Failed to load products.json (' + res.status + ')');
+                    return res.json();
+                })
+                .then(json => {
+                    if (Array.isArray(json)) allProducts = json;
+                    else if (json && Array.isArray(json.products)) allProducts = json.products;
+                    else {
+                        const arr = Object.values(json).find(v => Array.isArray(v));
+                        if (arr) allProducts = arr;
+                        else allProducts = [];
+                    }
+
+                    // Map favorite IDs to full product objects
+                    favorites = favoriteIds.map(id => allProducts.find(p => String(p.id) === String(id))).filter(Boolean);
+
+                    renderFavorites();
+                    updateFavoritesCountUI();
+                })
+                .catch(err => {
+                    console.error(err);
+                    // Fallback: render with whatever favorites we can build from stored IDs (without product data)
+                    if (favoriteIds.length) {
+                        favorites = favoriteIds.map(id => ({ id, title: id }));
+                    } else {
+                        favorites = [];
+                    }
+                    renderFavorites();
+                    updateFavoritesCountUI();
+                });
+        });
+    </script>
+</body>
+
+</html>

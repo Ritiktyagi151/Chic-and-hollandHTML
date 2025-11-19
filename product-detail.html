@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Product Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet" href="assets/css/styless.css">
+    <script src="mobile.js"></script>
+</head>
+
+<body class="bg-gray-50">
+    <div id="navbar-header"></div>
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                const navbarHeader = document.getElementById('navbar-header');
+                navbarHeader.innerHTML = data;
+                navbarHeader.offsetHeight; // Trigger reflow
+                navbarHeader.classList.add('sticky');
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+
+    <div class="max-w-7xl mx-auto mt-1 pt-10 bg-white p-5 rounded-lg " role="main" aria-labelledby="pageTitle">
+        <h1 id="pageTitle" class="text-base text-gray-500 mb-3 sr-only">Product Detail</h1>
+        <div class="grid md:grid-cols-6 gap-6 items-start " id="productMain">
+            <div class="md:col-span-1" id="thumbnailsContainer" aria-label="Product thumbnails">
+                <div class="flex flex-row md:flex-col gap-1.5" id="thumbnails"></div>
+            </div>
+            <div class="md:col-span-3" id="mainImageContainer" aria-live="polite">
+                <img src="" alt="Main product" id="mainImage" loading="lazy"
+                    class="w-[500px] h-[750px] hover:scale-105 transition-transform duration-500 rounded-lg block">
+            </div>
+            <div class="md:col-span-2 items-start md:sticky md:top-32" id="details">
+                <div class="text-3xl font-bold mb-2" id="productTitle"></div>
+                <div class="text-lg text-gray-600 mb-3" id="productSubtitle"></div>
+                <div class="flex items-center gap-2 mb-4 text-sm text-gray-700" id="colorInfo"></div>
+                <div class="flex flex-col gap-2.5" id="actions"></div>
+            </div>
+
+        </div>
+
+        <div class="mt-8">
+            <h2 class="text-center text-2xl mb-3.5">Related Products</h2>
+
+            <!-- Swiper container -->
+            <div class="swiper related-swiper">
+                <div class="swiper-wrapper" id="relatedSlider"></div>
+                <div class="swiper-button-prev hidden md:block"></div>
+                <div class="swiper-button-next hidden md:block"></div>
+            </div>
+        </div>
+
+        <div id="loading" class="text-center mt-7 text-gray-500">Loading product...</div>
+        <div id="error" class="text-red-500 text-center mt-7 hidden" role="alert"></div>
+    </div>
+
+    <script>
+        /***********************
+         * Config / placeholders
+         ***********************/
+        const PLACEHOLDER_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">' +
+            '<rect width="100%" height="100%" fill="#EFEFEF"/>' +
+            '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#999" font-size="24">No image</text>' +
+            '</svg>'
+        );
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        let allProducts = [];
+        let relatedSwiper = null;
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function showError(msg) {
+            const el = document.getElementById('error');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            showLoading(false);
+            document.getElementById('productMain').classList.add('hidden');
+        }
+
+        function extractIdFromUrl(url) {
+            try {
+                const m = url.match(/\/products\/([^\/]+)\//i);
+                return m ? m[1] : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function safeImage(src) {
+            return src && typeof src === 'string' ? src : PLACEHOLDER_SVG;
+        }
+
+        function updateFavoritesCount() {
+            let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+            const count = favorites.length;
+            const countElement = document.getElementById('favoritesCount');
+            if (countElement) {
+                countElement.textContent = count > 0 ? count : '0';
+            }
+        }
+
+        function changeMainImage(src, event) {
+            const main = document.getElementById('mainImage');
+            main.src = safeImage(src);
+            document.querySelectorAll('#thumbnails img').forEach(t => {
+                t.classList.remove('active', 'border-blue-500', 'shadow-md');
+            });
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active', 'border-blue-500', 'shadow-md');
+            } else if (event && event.target) {
+                event.target.classList.add('active', 'border-blue-500', 'shadow-md');
+            }
+        }
+
+        function renderThumbnails(thumbnails = []) {
+            const cont = document.getElementById('thumbnails');
+            cont.innerHTML = '';
+            const thumbsToShow = thumbnails.slice(0, 2);
+            if (!thumbsToShow || thumbsToShow.length === 0) return;
+            thumbsToShow.forEach((url, i) => {
+                const img = document.createElement('img');
+                img.src = safeImage(url);
+                img.alt = `Thumbnail ${i + 1}`;
+                img.loading = 'lazy';
+                img.className = 'w-[80px] h-[100px] md:h-[200px] md:w-[120px] object-fill rounded-lg cursor-pointer border-2 border-transparent transition-all duration-75 ease-in-out hover:-translate-y-0.5 hover:shadow-md min-w-[80px]';
+                img.addEventListener('click', (e) => changeMainImage(url, e));
+                if (i === 0) {
+                    img.classList.add('active', 'border-blue-500', 'shadow-md');
+                }
+                cont.appendChild(img);
+            });
+        }
+
+        function renderActions(product) {
+            const actionsDiv = document.getElementById('actions');
+            actionsDiv.innerHTML = '';
+            const actions = ['Enquire Now', 'Add to my Favorites', 'Size Chart'];
+            actions.forEach(a => {
+                const btn = document.createElement('button');
+                btn.textContent = a;
+                btn.type = 'button';
+                btn.className = 'px-4.5 py-3 bg-black text-white rounded-md cursor-pointer text-base hover:bg-gray-800 transition-colors duration-150';
+                btn.addEventListener('click', () => {
+                    if (a === 'Enquire Now') {
+                        const modal = document.getElementById('enquiryModal');
+                        const productInfo = document.getElementById('modalProductInfo');
+                        const hiddenInput = document.getElementById('modalProductId');
+                        if (productInfo) productInfo.textContent = `Product Code: ${product.id}`;
+                        if (hiddenInput) hiddenInput.value = product.id;
+                        if (modal) modal.classList.remove('hidden');
+                    } else if (a === 'Add to my Favorites') {
+                        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]');
+                        if (!favorites.includes(product.id)) {
+                            favorites.push(product.id);
+                            localStorage.setItem('favorites', JSON.stringify(favorites));
+                            alert(`Added ${product.id} to favorites.`);
+                            updateFavoritesCount();
+                        } else {
+                            alert(`${product.id} is already in favorites.`);
+                        }
+                    } else if (a === 'Size Chart') {
+                        const modal = document.getElementById('sizeChartModal');
+                        const img = document.getElementById('sizeChartImage');
+                        const imageUrl = product.sizeChartUrl || 'assets/images/size-chart-new.jpeg';
+                        if (modal && img) {
+                            img.src = imageUrl;
+                            modal.classList.remove('hidden');
+                        }
+                    }
+                });
+                actionsDiv.appendChild(btn);
+            });
+        }
+
+        function renderRelated(relatedArray = []) {
+            const wrapper = document.getElementById('relatedSlider');
+            wrapper.innerHTML = '';
+
+            function createSlide(imgSrc, label, clickHandler) {
+                const slide = document.createElement('div');
+                // Swiper slide classes + Tailwind utilities
+                slide.className = 'swiper-slide bg-white rounded-lg overflow-hidden shadow-sm';
+                const inner = document.createElement('div');
+
+                // Use Tailwind utility classes for image heights responsively:
+                // mobile: h-40 (160px), sm: h-48 (192px), lg: h-56 (224px)
+                inner.innerHTML = `
+                    <img class="w-full h-auto object-cover block" src="${safeImage(imgSrc)}" alt="${label || 'Related product'}" loading="lazy">
+                    <div class="px-2.5 py-2 font-semibold text-sm text-gray-700 truncate">${label || ''}</div>
+                `;
+                slide.appendChild(inner);
+                if (clickHandler) slide.addEventListener('click', clickHandler);
+                return slide;
+            }
+
+            if (!relatedArray || relatedArray.length === 0) {
+                const slide = createSlide(PLACEHOLDER_SVG, 'No related products.', () => { });
+                wrapper.appendChild(slide);
+            } else {
+                relatedArray.forEach((entry) => {
+                    let imgSrc = PLACEHOLDER_SVG;
+                    let targetId = null;
+                    let label = '';
+                    if (typeof entry === 'string') {
+                        const foundById = allProducts.find(p => p.id === entry);
+                        if (foundById) {
+                            imgSrc = foundById.mainImage || (foundById.thumbnails && foundById.thumbnails[0]) || PLACEHOLDER_SVG;
+                            targetId = foundById.id;
+                            label = foundById.title || foundById.id;
+                        } else {
+                            imgSrc = entry;
+                            const extracted = extractIdFromUrl(entry);
+                            if (extracted) {
+                                targetId = extracted;
+                                const found = allProducts.find(p => p.id === extracted);
+                                label = found ? (found.title || extracted) : extracted;
+                            } else {
+                                label = 'View product';
+                            }
+                        }
+                    } else if (typeof entry === 'object' && entry !== null) {
+                        if (entry.id) {
+                            const found = allProducts.find(p => p.id === entry.id);
+                            if (found) {
+                                imgSrc = found.mainImage || (found.thumbnails && found.thumbnails[0]) || PLACEHOLDER_SVG;
+                                targetId = found.id;
+                                label = found.title || found.id;
+                            } else {
+                                imgSrc = entry.image || PLACEHOLDER_SVG;
+                                targetId = entry.id;
+                                label = entry.title || entry.id;
+                            }
+                        } else {
+                            imgSrc = entry.image || PLACEHOLDER_SVG;
+                            label = entry.title || 'View product';
+                        }
+                    }
+
+                    const slide = createSlide(imgSrc, label, () => {
+                        if (targetId) {
+                            window.location.href = `detail.html?id=${encodeURIComponent(targetId)}`;
+                        } else {
+                            window.open(imgSrc, '_blank');
+                        }
+                    });
+                    wrapper.appendChild(slide);
+                });
+            }
+
+            if (typeof Swiper === 'undefined') {
+                console.warn('Swiper is not loaded yet. Initialization will happen after Swiper script loads.');
+                return;
+            }
+
+            if (relatedSwiper) {
+                try { relatedSwiper.destroy(true, true); } catch (e) { console.warn(e); }
+                relatedSwiper = null;
+            }
+
+            relatedSwiper = new Swiper('.related-swiper', {
+                slidesPerView: 3,
+                spaceBetween: 12,
+                slidesPerGroup: 1,
+                loop: true,
+                speed: 800,
+                autoplay: { delay: 2500, disableOnInteraction: false, pauseOnMouseEnter: true },
+                navigation: {
+                    nextEl: '.related-swiper .swiper-button-next',
+                    prevEl: '.related-swiper .swiper-button-prev'
+                },
+                breakpoints: {
+                    0: { slidesPerView: 1, spaceBetween: 8 },
+                    640: { slidesPerView: 2, spaceBetween: 10 },
+                    1024: { slidesPerView: 3, spaceBetween: 12 }
+                }
+            });
+        }
+
+        function loadProductById(idToLoad) {
+            if (!idToLoad) { showError('No product id provided in URL. Use ?id=HF110454'); return; }
+            const product = allProducts.find(p => p.id === idToLoad);
+            if (!product) { showError('Product not found for id: ' + idToLoad); return; }
+            const mainImgEl = document.getElementById('mainImage');
+            mainImgEl.src = safeImage(product.mainImage || (product.thumbnails && product.thumbnails[0]));
+            mainImgEl.alt = product.title || product.id;
+            renderThumbnails(product.thumbnails || []);
+            document.getElementById('productTitle').textContent = product.id || '';
+            document.getElementById('productSubtitle').textContent = product.title || '';
+            const colorDiv = document.getElementById('colorInfo');
+            const color = product.color || { name: '—', code: '#ffffff' };
+            colorDiv.innerHTML = `
+            <span>Color:</span>
+            <div class="w-5 h-5 rounded-full border border-gray-300 shadow-inner" style="background-color:${color.code || '#fff'};"></div>
+            <span>${color.name || '—'}</span>
+        `;
+            renderActions(product);
+            renderRelated(product.relatedProducts || []);
+            document.getElementById('productMain').classList.remove('hidden');
+            showLoading(false);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const enquiryModal = document.getElementById('enquiryModal');
+            const closeEnquiryBtn = document.getElementById('closeModalBtn');
+            const enquiryForm = document.getElementById('enquiryForm');
+            const sizeChartModal = document.getElementById('sizeChartModal');
+            const closeSizeChartBtn = document.getElementById('closeSizeChartBtn');
+
+            const closeEnquiryModal = () => { if (enquiryModal) enquiryModal.classList.add('hidden'); };
+            const closeSizeChartModal = () => { if (sizeChartModal) sizeChartModal.classList.add('hidden'); };
+
+            if (closeEnquiryBtn) closeEnquiryBtn.addEventListener('click', closeEnquiryModal);
+            if (closeSizeChartBtn) closeSizeChartBtn.addEventListener('click', closeSizeChartModal);
+
+            if (enquiryModal) enquiryModal.addEventListener('click', (event) => { if (event.target === enquiryModal) closeEnquiryModal(); });
+            if (sizeChartModal) sizeChartModal.addEventListener('click', (event) => { if (event.target === sizeChartModal) closeSizeChartModal(); });
+
+            if (enquiryForm) {
+                enquiryForm.addEventListener('submit', (event) => {
+                    event.preventDefault();
+                    const formData = new FormData(enquiryForm);
+                    const data = Object.fromEntries(formData.entries());
+                    console.log('Form Submitted:', data);
+                    alert(`Enquiry submitted for ${data.productId}. (Demo)`);
+                    enquiryForm.reset();
+                    closeEnquiryModal();
+                });
+            }
+
+            const checkNavbarLoaded = setInterval(() => {
+                if (document.getElementById('navbar-header').innerHTML.trim() !== '') {
+                    updateFavoritesCount();
+                    clearInterval(checkNavbarLoaded);
+                }
+            }, 100);
+        });
+
+        showLoading(true);
+        fetch('products.json')
+            .then(res => { if (!res.ok) throw new Error('Failed to load products.json (' + res.status + ')'); return res.json(); })
+            .then(json => {
+                if (Array.isArray(json)) allProducts = json;
+                else if (json && Array.isArray(json.products)) allProducts = json.products;
+                else {
+                    const arr = Object.values(json).find(v => Array.isArray(v));
+                    if (arr) allProducts = arr;
+                    else allProducts = [];
+                }
+                if (!allProducts.length) throw new Error('products.json contains no products');
+                loadProductById(productId);
+            })
+            .catch(err => { showError('Error: ' + err.message); console.error(err); });
+    </script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+
+    <div id="footer-new"></div>
+    <script>
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                const footer = document.getElementById('footer-new');
+                footer.innerHTML = data;
+                footer.offsetHeight; // Trigger reflow
+                footer.classList.add('sticky');
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+
+    <!-- Enquiry Modal -->
+    <div id="enquiryModal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl relative max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-start p-5 border-b rounded-t sticky top-0 bg-white">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900">Chic & Holland</h3>
+                    <p class="text-sm text-gray-500" id="modalProductInfo">Product Code: </p>
+                </div>
+                <button type="button" id="closeModalBtn"
+                    class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 inline-flex justify-center items-center">
+                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 14 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                    </svg>
+                    <span class="sr-only">Close modal</span>
+                </button>
+            </div>
+            <form id="enquiryForm" class="p-6 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900">First Name</label>
+                        <input type="text" name="firstName"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                            placeholder="Nathan" required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900">Last Name</label>
+                        <input type="text" name="lastName"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                            placeholder="Ake" required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900">Email</label>
+                        <input type="email" name="email"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                            placeholder="nathanake@gmail.com" required>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900">Contact Number</label>
+                        <input type="tel" name="contactNumber"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                            placeholder="+31620874518">
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900">City</label>
+                        <input type="text" name="city"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                            placeholder="Rotterdam">
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-gray-900">Country</label>
+                        <input type="text" name="country"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                            placeholder="Netherlands">
+                    </div>
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-gray-900">Message</label>
+                    <textarea name="message" rows="4"
+                        class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300"
+                        placeholder="Message"></textarea>
+                </div>
+                <input type="hidden" id="modalProductId" name="productId">
+                <div class="pt-6 border-t border-gray-200 rounded-b">
+                    <button type="submit"
+                        class="w-full bg-black text-white hover:bg-gray-800 font-medium rounded-lg text-sm px-5 py-3">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Size Chart Modal -->
+    <div id="sizeChartModal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4 hidden">
+        <div class="bg-white rounded-lg shadow-xl w-auto max-w-3xl relative p-4">
+            <button type="button" id="closeSizeChartBtn"
+                class="absolute -top-3 -right-3 z-10 text-white bg-black rounded-full p-1.5 hover:bg-gray-700">
+                <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+                    viewBox="0 0 14 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                </svg>
+                <span class="sr-only">Close modal</span>
+            </button>
+            <div>
+                <img id="sizeChartImage" src="assets/images/size-chart-new.jpeg" alt="Size Chart"
+                    class="max-w-full max-h-[85vh] rounded-lg">
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

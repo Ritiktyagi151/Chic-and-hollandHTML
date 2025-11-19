@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+     <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shows & Events - Chic & Holland</title>
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet" href="assets/css/styless.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="mobile.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Global Font */
+        @font-face {
+            font-family: 'Adorn Story Serif';
+            src: url('assets/fonts/AdornStorySerif-Regular.woff2') format('woff2'),
+                url('assets/fonts/AdornStorySerif-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .font-adornstoryserif {
+            font-family: 'Adorn Story Serif', 'Playfair Display', serif;
+        }
+
+        /* Flip Card Styles */
+        .flip-container {
+            perspective: 1000px;
+        }
+
+        .flip-card {
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        .flip-container:hover .flip-card {
+            transform: rotateY(180deg);
+        }
+
+        /* Fade in animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-800">
+
+    <div id="navbar-header"></div>
+    <script>
+        fetch('header.html')
+            .then(res => res.text())
+            .then(data => document.getElementById('navbar-header').innerHTML = data)
+            .catch(err => console.error(err));
+    </script>
+
+    <div class="container mx-auto  px-4 py-8">
+        <h1 class="text-3xl font-bold text-center text-black mb-4 font-adornstoryserif">Shows & Events</h1>
+        <p class="text-center text-black max-w-2xl mx-auto mb-12">
+            Discover our upcoming fashion shows and events around the world. Hover over the cards to see preview images.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 ">
+
+            <div class="flip-container animate-fade-in-up" style="animation-delay:0.1s">
+                <div class="flip-card h-64 md:h-80 lg:h-96 border border-gray-300 shadow-sm">
+                    <div class="flip-card-front bg-gray-100 flex flex-col items-center justify-center p-4">
+                        <i class="fas fa-landmark text-4xl mb-3 text-black"></i>
+                        <p class="text-xl font-adornstoryserif text-black font-bold">Germany</p>
+                    </div>
+                    <div class="flip-card-back p-14 relative">
+                        <img src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/shows-and-events/germany.jpg"
+                            alt="Germany Fashion Show" class="w-full h-full object-contain">
+                        <div
+                            class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
+                            <h3 class="font-bold text-lg">European Fashion Week</h3>
+                            <p class="text-sm">January 30 - February 2, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-container animate-fade-in-up" style="animation-delay:0.2s">
+                <div class="flip-card h-64 md:h-80 lg:h-96 border border-gray-300 shadow-sm">
+                    <div class="flip-card-front bg-gray-100 flex flex-col items-center justify-center p-4">
+                        <i class="fas fa-umbrella-beach text-4xl mb-3 text-black"></i>
+                        <p class="text-xl font-adornstoryserif text-black font-bold">Barcelona</p>
+                    </div>
+                    <div class="flip-card-back relative">
+                        <img src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/shows-and-events/image4.webp"
+                            alt="Barcelona Fashion Show" class="w-full h-full object-contain">
+                        <div
+                            class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
+                            <h3 class="font-bold text-lg">Barcelona Bridal Fashion Week</h3>
+                            <p class="text-sm">June 2-5, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-container animate-fade-in-up" style="animation-delay:0.3s">
+                <div class="flip-card h-64 md:h-80 lg:h-96 border border-gray-300 shadow-sm">
+                    <div class="flip-card-front bg-gray-100 flex flex-col items-center justify-center p-4">
+                        <i class="fas fa-flag-usa text-4xl mb-3 text-black"></i>
+                        <p class="text-xl font-adornstoryserif text-black font-bold">USA</p>
+                    </div>
+                    <div class="flip-card-back relative">
+                        <img src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/shows-and-events/image%20(1).png"
+                            alt="USA Fashion Show" class="w-full h-full object-contain">
+                        <div
+                            class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
+                            <h3 class="font-bold text-lg">Atlanta Formal Market</h3>
+                            <p class="text-sm">February 11-17, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-container animate-fade-in-up" style="animation-delay:0.4s">
+                <div class="flip-card h-64 md:h-80 lg:h-96 border border-gray-300 shadow-sm">
+                    <div class="flip-card-front bg-gray-100 flex flex-col items-center justify-center p-4">
+                        <i class="fa fa-solid fa-house text-4xl mb-3 text-black"></i>
+                        <p class="text-xl font-adornstoryserif text-black font-bold">Italy</p>
+                    </div>
+                    <div class="flip-card-back relative">
+                        <img src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/shows-and-events/image%20(2).png"
+                            alt="Italy Fashion Show" class="w-full h-full object-contain">
+                        <div
+                            class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
+                            <h3 class="font-bold text-lg">Milan Fashion Week</h3>
+                            <p class="text-sm">February 24 - March 2, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-container animate-fade-in-up" style="animation-delay:0.5s">
+                <div class="flip-card h-64 md:h-80 lg:h-96 border border-gray-300 shadow-sm">
+                    <div class="flip-card-front bg-gray-100 flex flex-col items-center justify-center p-4">
+                        <i class="fas fa-crown text-4xl mb-3 text-black"></i>
+                        <p class="text-xl font-adornstoryserif text-black font-bold">Harrogate UK</p>
+                    </div>
+                    <div class="flip-card-back relative">
+                        <img src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/shows-and-events/image1.webp"
+                            alt="Harrogate Fashion Show" class="w-full h-full object-contain">
+                        <div
+                            class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
+                            <h3 class="font-bold text-lg">Harrogate Fashion Week</h3>
+                            <p class="text-sm">February 1-3, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-container animate-fade-in-up" style="animation-delay:0.6s">
+                <div class="flip-card h-64 md:h-80 lg:h-96 border border-gray-300 shadow-sm">
+                    <div class="flip-card-front bg-gray-100 flex flex-col items-center justify-center p-4">
+                        <i class="fas fa-city text-4xl mb-3 text-black"></i>
+                        <p class="text-xl font-adornstoryserif text-black font-bold">Chicago</p>
+                    </div>
+                    <div class="flip-card-back py-11 relative">
+                        <img src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/shows-and-events/image7.jpg"
+                            alt="Chicago Fashion Show" class="w-full h-full object-contain">
+                        <div
+                            class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-white">
+                            <h3 class="font-bold text-lg">National Bridal Market</h3>
+                            <p class="text-sm">May 1-3, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-12">
+            <h2 class="text-2xl font-bold text-black mb-4 font-adornstoryserif">Join Us at Our Next Event</h2>
+            <p class="text-black max-w-2xl mx-auto mb-6">
+                Experience the latest collections from Chic & Holland at fashion events around the world.
+            </p>
+            <button id="open-modal-btn"
+                class="bg-black text-white px-6 py-3 rounded-md hover:bg-gray-700 transition-colors">
+                Request an Invitation
+            </button>
+        </div>
+    </div>
+
+    <div id="footer-new"></div>
+    <script>
+        fetch('footer.html')
+            .then(res => res.text())
+            .then(data => document.getElementById('footer-new').innerHTML = data)
+            .catch(err => console.error(err));
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if ('ontouchstart' in window || navigator.maxTouchPoints) {
+                document.querySelectorAll('.flip-container').forEach(container => {
+                    container.addEventListener('click', () => {
+                        const card = container.querySelector('.flip-card');
+                        card.style.transform = card.style.transform === 'rotateY(180deg)' ? 'rotateY(0deg)' : 'rotateY(180deg)';
+                    });
+                });
+            }
+        });
+    </script>
+
+    <div id="invitation-modal"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-md animate-fade-in-up">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold font-adornstoryserif">Request an Invitation</h2>
+                <button id="close-modal-btn" class="text-gray-500 hover:text-gray-800 text-2xl">&times;</button>
+            </div>
+            <form action="#" method="POST">
+                <div class="mb-4">
+                    <label for="full_name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                    <input type="text" id="full_name" name="full_name"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500"
+                        required>
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" id="email" name="email"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500"
+                        required>
+                </div>
+                <div class="mb-6">
+                    <label for="event" class="block text-sm font-medium text-gray-700 mb-1">Event of Interest</label>
+                    <select id="event" name="event"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500"
+                        required>
+                        <option value="">Please select an event...</option>
+                        <option value="berlin">Berlin Fashion Week</option>
+                        <option value="barcelona">080 Barcelona Fashion</option>
+                        <option value="ny">New York Fashion Week</option>
+                        <option value="milan">Milan Fashion Week</option>
+                        <option value="harrogate">Harrogate Fashion Week</option>
+                        <option value="chicago">Chicago Fashion Week</option>
+                        <option value="all">All Events</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit"
+                        class="w-full bg-gray-800 text-white px-6 py-3 rounded-md hover:bg-gray-700 transition-colors">
+                        Submit Request
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const openBtn = document.getElementById('open-modal-btn');
+            const closeBtn = document.getElementById('close-modal-btn');
+            const modal = document.getElementById('invitation-modal');
+
+            // Function to open the modal
+            function openModal() {
+                modal.classList.remove('hidden');
+            }
+
+            // Function to close the modal
+            function closeModal() {
+                modal.classList.add('hidden');
+            }
+
+            // Event Listeners
+            openBtn.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+
+            // Close modal when clicking on the background overlay
+            modal.addEventListener('click', function (event) {
+                if (event.target === modal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

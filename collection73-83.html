@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>300 Hours 25/26 - Chic & Holland</title>
+      <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet" href="assets/css/styless.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+  <script src="mobile.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        .font-vivaldi {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .bg-primary {
+            background-color: #3b82f6;
+        }
+
+        /* Example primary color */
+        .text-primary-foreground {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <!--NAV SECTION START HERE..-->
+    <div id="navbar-header"></div>
+    <!-- Other content -->
+
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                const navbarHeader = document.getElementById('navbar-header');
+                navbarHeader.innerHTML = data;
+
+                // Force reflow to ensure sticky positioning is applied
+                navbarHeader.offsetHeight; // Trigger reflow
+                navbarHeader.classList.add('sticky'); // Ensure sticky class is applied
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+    <!--NAV SECTION END HERE..-->
+
+    <div class="bg-white dark:bg-gray-900">
+        <!-- Hero Section -->
+        <section class="relative flex h-[50vh] items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-[1] bg-black/50"></div>
+            <video class="absolute inset-0 z-0 h-full w-full object-cover will-change-transform"
+                src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/Homepage-videos/Sequence%2001_1.mp4"
+                autoplay loop playsinline preload="metadata" controlslist="nodownload"></video>
+            <h1 class="z-[2] text-center font-vivaldi text-5xl text-white">300 Hours 25/26</h1>
+        </section>
+
+        <!-- Product Grids -->
+        <div class="mx-8 mt-10 flex flex-col gap-6">
+            <!-- First Grid -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:grid-rows-1">
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1242">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's EW990052 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/EW990052/p8kc4x.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            EW990052</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1243">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's EW990055 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/EW990055/lz7tic.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            EW990055</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1244">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's EW990056 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/EW990056/tzw2yr.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            EW990056</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1245">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's PH120102 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/PH120102/7lbg0i.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            PH120102</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Grid -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:grid-rows-1">
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1246">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's EW990053 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/EW990053/f7o2i.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            EW990053</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1247">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's EW990059 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/EW990059/lt7npa.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            EW990059</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1248">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's EW990057 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/EW990057/3l7z89.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            EW990057</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1250">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110467 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/HF110467/2jp77.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110467</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Third Grid -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:grid-rows-1">
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1253">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110520 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/HF110520/qznmrv.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110520</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1254">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's EW990060 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/EW990060/ck0ol8.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            EW990060</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1255">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110536 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/HF110536/dq5ab.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110536</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/1258">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's EW990051 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/EW990051/8l2hbr.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            EW990051</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fourth Grid (Single Item) -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-4">
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer">
+                        <a target="_self" href="/product/1264">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's EW990058 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.digitaloceanspaces.com/chicandholland/products/EW990058/6m07ab.webp">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            EW990058</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // JavaScript for video autoplay and hover effects
+            document.addEventListener('DOMContentLoaded', function () {
+                // Video handling
+                const video = document.querySelector('video');
+                if (video) {
+                    video.muted = true; // Mute for autoplay compatibility
+                    video.play().catch(function (error) {
+                        console.log('Autoplay prevented:', error);
+                    });
+
+                    // Unmute on user interaction
+                    document.addEventListener('click', function () {
+                        if (video.muted) {
+                            video.muted = false;
+                            video.play();
+                        }
+                    }, { once: true });
+                }
+
+                // Group hover effects
+                const groups = document.querySelectorAll('.group');
+                groups.forEach(group => {
+                    group.addEventListener('mouseenter', function () {
+                        this.style.transform = 'scale(1.02)';
+                        this.style.transition = 'transform 0.3s ease';
+                    });
+                    group.addEventListener('mouseleave', function () {
+                        this.style.transform = 'scale(1)';
+                    });
+                });
+
+                // Image load handling for lazy loaded images
+                const images = document.querySelectorAll('img[loading="lazy"]');
+                images.forEach(img => {
+                    img.addEventListener('load', function () {
+                        this.classList.add('opacity-100');
+                    });
+                    img.addEventListener('error', function () {
+                        console.log('Image load error:', this.src);
+                    });
+                });
+            });
+        </script>
+    </div>
+
+
+    <!--NAV SECTION START HERE..-->
+    <div id="footer-new"></div>
+    <!-- Other content -->
+
+    <script>
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                const footer = document.getElementById('footer-new');
+                footer.innerHTML = data;
+
+                // Force reflow to ensure sticky positioning is applied
+                footer.offsetHeight; // Trigger reflow
+                footer.classList.add('sticky'); // Ensure sticky class is applied
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+    <!--NAV SECTION END HERE..-->
+</body>
+
+</html>

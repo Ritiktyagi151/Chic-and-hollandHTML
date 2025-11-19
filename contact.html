@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Chic & Holland</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet" href="assets/css/styless.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="mobile.js"></script>
+    <style>
+        /* Global Font Import for Adorn Story Serif */
+        @font-face {
+            font-family: 'Adorn Story Serif';
+            src: url('assets/fonts/AdornStorySerif-Regular.woff2') format('woff2'),
+                url('assets/fonts/AdornStorySerif-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        .font-adornstoryserif {
+            font-family: 'Adorn Story Serif', 'Playfair Display', serif;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfaf8;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f8f5f2 0%, #f0ebe6 100%);
+        }
+
+        .contact-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-input {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-input:focus {
+            border-color: #C9A39A;
+            box-shadow: 0 0 0 3px rgba(201, 163, 154, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #C9A39A 0%, #b89188 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(201, 163, 154, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all 0.6s;
+        }
+
+        .submit-btn:hover::after {
+            left: 100%;
+        }
+
+        .video-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(201, 163, 154, 0.1) 0%, rgba(0, 0, 0, 0) 50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #C9A39A 0%, #b89188 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #C9A39A, transparent);
+            margin: 40px 0;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .phone-input-container {
+            display: flex;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .phone-input-container:focus-within {
+            border-color: #C9A39A;
+            box-shadow: 0 0 0 3px rgba(201, 163, 154, 0.1);
+        }
+
+        .country-select {
+            flex: 0 0 auto;
+            background-color: #f8f9fa;
+            border: none;
+            border-right: 1px solid #e2e8f0;
+            padding: 0 12px;
+            font-size: 14px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 8px center;
+            background-repeat: no-repeat;
+            background-size: 12px 12px;
+            min-width: 100px;
+            display: flex;
+            align-items: center;
+        }
+
+        .country-select:focus {
+            outline: none;
+        }
+
+        .phone-input {
+            border: none;
+            flex: 1;
+            padding: 10px 12px;
+            outline: none;
+        }
+
+        .country-name-select {
+            width: 100%;
+            height: 2.75rem;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+            line-height: 1.25rem;
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            appearance: none;
+        }
+
+        .country-name-select:focus {
+            outline: none;
+            border-color: #C9A39A;
+            box-shadow: 0 0 0 3px rgba(201, 163, 154, 0.1);
+        }
+    </style>
+</head>
+
+<body class="text-gray-800">
+
+    <!--NAV SECTION START HERE..-->
+    <div id="navbar-header"></div>
+    <!--NAV SECTION END HERE..-->
+
+    <div class="">
+        <!-- Hero Section -->
+        <div class="gradient-bg py-16 px-4">
+            <div class="max-w-6xl mx-auto text-center animate-fade-in">
+                <h1 class="font-adornstoryserif text-4xl md:text-5xl text-gray-800 mb-4">Get In Touch</h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+                </p>
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="py-12 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                    <div class="contact-card bg-white p-8 rounded-xl text-center">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3 class="font-adornstoryserif text-xl mb-2">Call Us</h3>
+                        <p class="text-gray-600 mb-4">Speak directly with our team</p>
+                        <div class="flex flex-col">
+                            <a href="tel:+31621422813" class="text-lg hover:text-[#C9A39A]  text-gray-800">+31621422813</a>
+                            <a href="+33758609484" class="text-lg  hover:text-[#C9A39A] text-gray-800">+33758609484</a>
+                        </div>
+
+                    </div>
+
+                    <div class="contact-card bg-white p-8 rounded-xl text-center">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3 class="font-adornstoryserif text-xl mb-2">Email Us</h3>
+                        <!-- <p class="text-gray-600 mb-4">Send us an email anytime</p> -->
+                        <a href="mailto:info@chicandholland.com"
+                            class="text-lg  text-gray-800 hover:text-[#C9A39A] transition-colors block">info@chicandholland.com</a>
+                        <a href="mailto:sales@chicandholland.com"
+                            class="text-lg  text-gray-800 hover:text-[#C9A39A] transition-colors block">sales@chicandholland.com</a>
+                    </div>
+
+                    <div class="contact-card bg-white p-8 rounded-xl text-center">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="font-adornstoryserif text-xl mb-2">Business Hours</h3>
+                        <p class="text-gray-600 mb-4">We're here to help</p>
+                        <p class="text-gray-800 font-medium">Mon - Fri: 9am - 6pm</p>
+                        <p class="text-gray-800 font-medium">Sat: 10am - 4pm</p>
+                        <p class="text-gray-800 font-medium">Sun: Closed</p>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- Contact Form Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Video/Image Section -->
+                    <div class="video-container animate-fade-in">
+                        <!-- Fallback if video doesn't load -->
+                        <video autoplay muted loop class="w-full h-full object-cover">
+                            <source src="assets/videos/contact-us.mp4" type="video/mp4">
+                        </video>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-white p-8 rounded-xl shadow-sm animate-fade-in">
+                        <h2 class="font-adornstoryserif text-3xl mb-2">Send Us a Message</h2>
+                        <p class="text-gray-600 mb-6">Fill out the form below and we'll get back to you shortly.</p>
+
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium text-gray-700">First Name *</label>
+                                    <input class="form-input w-full h-11 rounded-lg px-4 py-2" placeholder="John"
+                                        required>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium text-gray-700">Last Name *</label>
+                                    <input class="form-input w-full h-11 rounded-lg px-4 py-2" placeholder="Doe"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">Email Address *</label>
+                                <input type="email" class="form-input w-full h-11 rounded-lg px-4 py-2"
+                                    placeholder="johndoe@gmail.com" required>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">Phone Number</label>
+                                <div class="phone-input-container h-11">
+                                    <select class="country-select" id="countryCode"></select>
+                                    <input type="tel" class="phone-input" placeholder="Enter your phone number">
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">Subject *</label>
+                                <input class="form-input w-full h-11 rounded-lg px-4 py-2"
+                                    placeholder="How can we help you?" required>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium text-gray-700">Country *</label>
+                                    <select class="country-name-select" id="countryName" required>
+                                        <!-- Options will be populated by JS -->
+                                    </select>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label class="text-sm font-medium text-gray-700">State/Province</label>
+                                    <input class="form-input w-full h-11 rounded-lg px-4 py-2"
+                                        placeholder="North Holland">
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">Message *</label>
+                                <textarea class="form-input w-full rounded-lg px-4 py-3 min-h-[120px]"
+                                    placeholder="Tell us more about your inquiry..." required></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="submit-btn w-full h-12 rounded-lg text-white font-medium text-lg">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!--NAV SECTION START HERE..-->
+    <div id="footer-new"></div>
+    <!--NAV SECTION END HERE..-->
+
+    <script>
+        // Countries data with flag emojis, dial codes, and names
+        // Countries data with Unicode flag emojis, dial codes, and names
+        const countries = [
+            { code: 'AF', flag: '🇦🇫', dial: '+93', name: 'Afghanistan' },
+            { code: 'AL', flag: '🇦🇱', dial: '+355', name: 'Albania' },
+            { code: 'DZ', flag: '🇩🇿', dial: '+213', name: 'Algeria' },
+            { code: 'AS', flag: '🇦🇸', dial: '+1-684', name: 'American Samoa' },
+            { code: 'AD', flag: '🇦🇩', dial: '+376', name: 'Andorra' },
+            { code: 'AO', flag: '🇦🇴', dial: '+244', name: 'Angola' },
+            { code: 'AI', flag: '🇦🇮', dial: '+1-264', name: 'Anguilla' },
+            { code: 'AQ', flag: '🇦🇶', dial: '+672', name: 'Antarctica' },
+            { code: 'AG', flag: '🇦🇬', dial: '+1-268', name: 'Antigua and Barbuda' },
+            { code: 'AR', flag: '🇦🇷', dial: '+54', name: 'Argentina' },
+            { code: 'AM', flag: '🇦🇲', dial: '+374', name: 'Armenia' },
+            { code: 'AW', flag: '🇦🇼', dial: '+297', name: 'Aruba' },
+            { code: 'AU', flag: '🇦🇺', dial: '+61', name: 'Australia' },
+            { code: 'AT', flag: '🇦🇹', dial: '+43', name: 'Austria' },
+            { code: 'AZ', flag: '🇦🇿', dial: '+994', name: 'Azerbaijan' },
+            { code: 'BS', flag: '🇧🇸', dial: '+1-242', name: 'Bahamas' },
+            { code: 'BH', flag: '🇧🇭', dial: '+973', name: 'Bahrain' },
+            { code: 'BD', flag: '🇧🇩', dial: '+880', name: 'Bangladesh' },
+            { code: 'BB', flag: '🇧🇧', dial: '+1-246', name: 'Barbados' },
+            { code: 'BY', flag: '🇧🇾', dial: '+375', name: 'Belarus' },
+            { code: 'BE', flag: '🇧🇪', dial: '+32', name: 'Belgium' },
+            { code: 'BZ', flag: '🇧🇿', dial: '+501', name: 'Belize' },
+            { code: 'BJ', flag: '🇧🇯', dial: '+229', name: 'Benin' },
+            { code: 'BM', flag: '🇧🇲', dial: '+1-441', name: 'Bermuda' },
+            { code: 'BT', flag: '🇧🇹', dial: '+975', name: 'Bhutan' },
+            { code: 'BO', flag: '🇧🇴', dial: '+591', name: 'Bolivia' },
+            { code: 'BA', flag: '🇧🇦', dial: '+387', name: 'Bosnia and Herzegovina' },
+            { code: 'BW', flag: '🇧🇼', dial: '+267', name: 'Botswana' },
+            { code: 'BV', flag: '🇧🇻', dial: '+47', name: 'Bouvet Island' },
+            { code: 'BR', flag: '🇧🇷', dial: '+55', name: 'Brazil' },
+            { code: 'IO', flag: '🇮🇴', dial: '+246', name: 'British Indian Ocean Territory' },
+            { code: 'BN', flag: '🇧🇳', dial: '+673', name: 'Brunei Darussalam' },
+            { code: 'BG', flag: '🇧🇬', dial: '+359', name: 'Bulgaria' },
+            { code: 'BF', flag: '🇧🇫', dial: '+226', name: 'Burkina Faso' },
+            { code: 'BI', flag: '🇧🇮', dial: '+257', name: 'Burundi' },
+            { code: 'KH', flag: '🇰🇭', dial: '+855', name: 'Cambodia' },
+            { code: 'CM', flag: '🇨🇲', dial: '+237', name: 'Cameroon' },
+            { code: 'CA', flag: '🇨🇦', dial: '+1', name: 'Canada' },
+            { code: 'CV', flag: '🇨🇻', dial: '+238', name: 'Cape Verde' },
+            { code: 'KY', flag: '🇰🇾', dial: '+1-345', name: 'Cayman Islands' },
+            { code: 'CF', flag: '🇨🇫', dial: '+236', name: 'Central African Republic' },
+            { code: 'TD', flag: '🇹🇩', dial: '+235', name: 'Chad' },
+            { code: 'CL', flag: '🇨🇱', dial: '+56', name: 'Chile' },
+            { code: 'CN', flag: '🇨🇳', dial: '+86', name: 'China' },
+            { code: 'CX', flag: '🇨🇽', dial: '+61', name: 'Christmas Island' },
+            { code: 'CC', flag: '🇨🇨', dial: '+61', name: 'Cocos (Keeling) Islands' },
+            { code: 'CO', flag: '🇨🇴', dial: '+57', name: 'Colombia' },
+            { code: 'KM', flag: '🇰🇲', dial: '+269', name: 'Comoros' },
+            { code: 'CG', flag: '🇨🇬', dial: '+242', name: 'Congo' },
+            { code: 'CD', flag: '🇨🇩', dial: '+243', name: 'Democratic Republic of the Congo' },
+            { code: 'CK', flag: '🇨🇰', dial: '+682', name: 'Cook Islands' },
+            { code: 'CR', flag: '🇨🇷', dial: '+506', name: 'Costa Rica' },
+            { code: 'CI', flag: '🇨🇮', dial: '+225', name: "Côte d'Ivoire" },
+            { code: 'HR', flag: '🇭🇷', dial: '+385', name: 'Croatia' },
+            { code: 'CU', flag: '🇨🇺', dial: '+53', name: 'Cuba' },
+            { code: 'CY', flag: '🇨🇾', dial: '+357', name: 'Cyprus' },
+            { code: 'CZ', flag: '🇨🇿', dial: '+420', name: 'Czech Republic' },
+            { code: 'DK', flag: '🇩🇰', dial: '+45', name: 'Denmark' },
+            { code: 'DJ', flag: '🇩🇯', dial: '+253', name: 'Djibouti' },
+            { code: 'DM', flag: '🇩🇲', dial: '+1-767', name: 'Dominica' },
+            { code: 'DO', flag: '🇩🇴', dial: '+1-849', name: 'Dominican Republic' },
+            { code: 'EC', flag: '🇪🇨', dial: '+593', name: 'Ecuador' },
+            { code: 'EG', flag: '🇪🇬', dial: '+20', name: 'Egypt' },
+            { code: 'SV', flag: '🇸🇻', dial: '+503', name: 'El Salvador' },
+            { code: 'GQ', flag: '🇬🇶', dial: '+240', name: 'Equatorial Guinea' },
+            { code: 'ER', flag: '🇪🇷', dial: '+291', name: 'Eritrea' },
+            { code: 'EE', flag: '🇪🇪', dial: '+372', name: 'Estonia' },
+            { code: 'ET', flag: '🇪🇹', dial: '+251', name: 'Ethiopia' },
+            { code: 'FK', flag: '🇫🇰', dial: '+500', name: 'Falkland Islands (Malvinas)' },
+            { code: 'FO', flag: '🇫🇴', dial: '+298', name: 'Faroe Islands' },
+            { code: 'FJ', flag: '🇫🇯', dial: '+679', name: 'Fiji' },
+            { code: 'FI', flag: '🇫🇮', dial: '+358', name: 'Finland' },
+            { code: 'FR', flag: '🇫🇷', dial: '+33', name: 'France' },
+            { code: 'GF', flag: '🇬🇫', dial: '+594', name: 'French Guiana' },
+            { code: 'PF', flag: '🇵🇫', dial: '+689', name: 'French Polynesia' },
+            { code: 'TF', flag: '🇹🇫', dial: '+262', name: 'French Southern Territories' },
+            { code: 'GA', flag: '🇬🇦', dial: '+241', name: 'Gabon' },
+            { code: 'GM', flag: '🇬🇲', dial: '+220', name: 'Gambia' },
+            { code: 'GE', flag: '🇬🇪', dial: '+995', name: 'Georgia' },
+            { code: 'DE', flag: '🇩🇪', dial: '+49', name: 'Germany' },
+            { code: 'GH', flag: '🇬🇭', dial: '+233', name: 'Ghana' },
+            { code: 'GI', flag: '🇬🇮', dial: '+350', name: 'Gibraltar' },
+            { code: 'GR', flag: '🇬🇷', dial: '+30', name: 'Greece' },
+            { code: 'GL', flag: '🇬🇱', dial: '+299', name: 'Greenland' },
+            { code: 'GD', flag: '🇬🇩', dial: '+1-473', name: 'Grenada' },
+            { code: 'GP', flag: '🇬🇵', dial: '+590', name: 'Guadeloupe' },
+            { code: 'GU', flag: '🇬🇺', dial: '+1-671', name: 'Guam' },
+            { code: 'GT', flag: '🇬🇹', dial: '+502', name: 'Guatemala' },
+            { code: 'GG', flag: '🇬🇬', dial: '+44', name: 'Guernsey' },
+            { code: 'GN', flag: '🇬🇳', dial: '+224', name: 'Guinea' },
+            { code: 'GW', flag: '🇬🇼', dial: '+245', name: 'Guinea-Bissau' },
+            { code: 'GY', flag: '🇬🇾', dial: '+592', name: 'Guyana' },
+            { code: 'HT', flag: '🇭🇹', dial: '+509', name: 'Haiti' },
+            { code: 'HM', flag: '🇭🇲', dial: '+672', name: 'Heard Island and McDonald Islands' },
+            { code: 'VA', flag: '🇻🇦', dial: '+39-06', name: 'Holy See (Vatican City State)' },
+            { code: 'HN', flag: '🇭🇳', dial: '+504', name: 'Honduras' },
+            { code: 'HK', flag: '🇭🇰', dial: '+852', name: 'Hong Kong' },
+            { code: 'HU', flag: '🇭🇺', dial: '+36', name: 'Hungary' },
+            { code: 'IS', flag: '🇮🇸', dial: '+354', name: 'Iceland' },
+            { code: 'IN', flag: '🇮🇳', dial: '+91', name: 'India' },
+            { code: 'ID', flag: '🇮🇩', dial: '+62', name: 'Indonesia' },
+            { code: 'IR', flag: '🇮🇷', dial: '+98', name: 'Iran' },
+            { code: 'IQ', flag: '🇮🇶', dial: '+964', name: 'Iraq' },
+            { code: 'IE', flag: '🇮🇪', dial: '+353', name: 'Ireland' },
+            { code: 'IM', flag: '🇮🇲', dial: '+44', name: 'Isle of Man' },
+            { code: 'IL', flag: '🇮🇱', dial: '+972', name: 'Israel' },
+            { code: 'IT', flag: '🇮🇹', dial: '+39', name: 'Italy' },
+            { code: 'JM', flag: '🇯🇲', dial: '+1-876', name: 'Jamaica' },
+            { code: 'JP', flag: '🇯🇵', dial: '+81', name: 'Japan' },
+            { code: 'JE', flag: '🇯🇪', dial: '+44', name: 'Jersey' },
+            { code: 'JO', flag: '🇯🇴', dial: '+962', name: 'Jordan' },
+            { code: 'KZ', flag: '🇰🇿', dial: '+7', name: 'Kazakhstan' },
+            { code: 'KE', flag: '🇰🇪', dial: '+254', name: 'Kenya' },
+            { code: 'KI', flag: '🇰🇮', dial: '+686', name: 'Kiribati' },
+            { code: 'KP', flag: '🇰🇵', dial: '+850', name: "Korea (Democratic People's Republic of)" },
+            { code: 'KR', flag: '🇰🇷', dial: '+82', name: 'Korea (Republic of)' },
+            { code: 'KW', flag: '🇰🇼', dial: '+965', name: 'Kuwait' },
+            { code: 'KG', flag: '🇰🇬', dial: '+996', name: 'Kyrgyzstan' },
+            { code: 'LA', flag: '🇱🇦', dial: '+856', name: "Lao People's Democratic Republic" },
+            { code: 'LV', flag: '🇱🇻', dial: '+371', name: 'Latvia' },
+            { code: 'LB', flag: '🇱🇧', dial: '+961', name: 'Lebanon' },
+            { code: 'LS', flag: '🇱🇸', dial: '+266', name: 'Lesotho' },
+            { code: 'LR', flag: '🇱🇷', dial: '+231', name: 'Liberia' },
+            { code: 'LY', flag: '🇱🇾', dial: '+218', name: 'Libya' },
+            { code: 'LI', flag: '🇱🇮', dial: '+423', name: 'Liechtenstein' },
+            { code: 'LT', flag: '🇱🇹', dial: '+370', name: 'Lithuania' },
+            { code: 'LU', flag: '🇱🇺', dial: '+352', name: 'Luxembourg' },
+            { code: 'MO', flag: '🇲🇴', dial: '+853', name: 'Macao' },
+            { code: 'MK', flag: '🇲🇰', dial: '+389', name: 'Macedonia' },
+            { code: 'MG', flag: '🇲🇬', dial: '+261', name: 'Madagascar' },
+            { code: 'MW', flag: '🇲🇼', dial: '+265', name: 'Malawi' },
+            { code: 'MY', flag: '🇲🇾', dial: '+60', name: 'Malaysia' },
+            { code: 'MV', flag: '🇲🇻', dial: '+960', name: 'Maldives' },
+            { code: 'ML', flag: '🇲🇱', dial: '+223', name: 'Mali' },
+            { code: 'MT', flag: '🇲🇹', dial: '+356', name: 'Malta' },
+            { code: 'MH', flag: '🇲🇭', dial: '+692', name: 'Marshall Islands' },
+            { code: 'MQ', flag: '🇲🇶', dial: '+596', name: 'Martinique' },
+            { code: 'MR', flag: '🇲🇷', dial: '+222', name: 'Mauritania' },
+            { code: 'MU', flag: '🇲🇺', dial: '+230', name: 'Mauritius' },
+            { code: 'YT', flag: '🇾🇹', dial: '+262', name: 'Mayotte' },
+            { code: 'MX', flag: '🇲🇽', dial: '+52', name: 'Mexico' },
+            { code: 'FM', flag: '🇫🇲', dial: '+691', name: 'Micronesia' },
+            { code: 'MD', flag: '🇲🇩', dial: '+373', name: 'Moldova' },
+            { code: 'MC', flag: '🇲🇨', dial: '+377', name: 'Monaco' },
+            { code: 'MN', flag: '🇲🇳', dial: '+976', name: 'Mongolia' },
+            { code: 'ME', flag: '🇲🇪', dial: '+382', name: 'Montenegro' },
+            { code: 'MS', flag: '🇲🇸', dial: '+1-664', name: 'Montserrat' },
+            { code: 'MA', flag: '🇲🇦', dial: '+212', name: 'Morocco' },
+            { code: 'MZ', flag: '🇲🇿', dial: '+258', name: 'Mozambique' },
+            { code: 'MM', flag: '🇲🇲', dial: '+95', name: 'Myanmar' },
+            { code: 'NA', flag: '🇳🇦', dial: '+264', name: 'Namibia' },
+            { code: 'NR', flag: '🇳🇷', dial: '+674', name: 'Nauru' },
+            { code: 'NP', flag: '🇳🇵', dial: '+977', name: 'Nepal' },
+            { code: 'NL', flag: '🇳🇱', dial: '+31', name: 'Netherlands' },
+            { code: 'NC', flag: '🇳🇨', dial: '+687', name: 'New Caledonia' },
+            { code: 'NZ', flag: '🇳🇿', dial: '+64', name: 'New Zealand' },
+            { code: 'NI', flag: '🇳🇮', dial: '+505', name: 'Nicaragua' },
+            { code: 'NE', flag: '🇳🇪', dial: '+227', name: 'Niger' },
+            { code: 'NG', flag: '🇳🇬', dial: '+234', name: 'Nigeria' },
+            { code: 'NU', flag: '🇳🇺', dial: '+683', name: 'Niue' },
+            { code: 'NF', flag: '🇳🇫', dial: '+672', name: 'Norfolk Island' },
+            { code: 'MP', flag: '🇲🇵', dial: '+1-670', name: 'Northern Mariana Islands' },
+            { code: 'NO', flag: '🇳🇴', dial: '+47', name: 'Norway' },
+            { code: 'OM', flag: '🇴🇲', dial: '+968', name: 'Oman' },
+            { code: 'PK', flag: '🇵🇰', dial: '+92', name: 'Pakistan' },
+            { code: 'PW', flag: '🇵🇼', dial: '+680', name: 'Palau' },
+            { code: 'PS', flag: '🇵🇸', dial: '+970', name: 'Palestine' },
+            { code: 'PA', flag: '🇵🇦', dial: '+507', name: 'Panama' },
+            { code: 'PG', flag: '🇵🇬', dial: '+675', name: 'Papua New Guinea' },
+            { code: 'PY', flag: '🇵🇾', dial: '+595', name: 'Paraguay' },
+            { code: 'PE', flag: '🇵🇪', dial: '+51', name: 'Peru' },
+            { code: 'PH', flag: '🇵🇭', dial: '+63', name: 'Philippines' },
+            { code: 'PN', flag: '🇵🇳', dial: '+64', name: 'Pitcairn' },
+            { code: 'PL', flag: '🇵🇱', dial: '+48', name: 'Poland' },
+            { code: 'PT', flag: '🇵🇹', dial: '+351', name: 'Portugal' },
+            { code: 'PR', flag: '🇵🇷', dial: '+1-787', name: 'Puerto Rico' },
+            { code: 'QA', flag: '🇶🇦', dial: '+974', name: 'Qatar' },
+            { code: 'RE', flag: '🇷🇪', dial: '+262', name: 'Réunion' },
+            { code: 'RO', flag: '🇷🇴', dial: '+40', name: 'Romania' },
+            { code: 'RU', flag: '🇷🇺', dial: '+7', name: 'Russian Federation' },
+            { code: 'RW', flag: '🇷🇼', dial: '+250', name: 'Rwanda' },
+            { code: 'BL', flag: '🇧🇱', dial: '+590', name: 'Saint Barthélemy' },
+            { code: 'SH', flag: '🇸🇭', dial: '+290', name: 'Saint Helena' },
+            { code: 'KN', flag: '🇰🇳', dial: '+1-869', name: 'Saint Kitts and Nevis' },
+            { code: 'LC', flag: '🇱🇨', dial: '+1-758', name: 'Saint Lucia' },
+            { code: 'MF', flag: '🇲🇫', dial: '+590', name: 'Saint Martin (French part)' },
+            { code: 'PM', flag: '🇵🇲', dial: '+508', name: 'Saint Pierre and Miquelon' },
+            { code: 'VC', flag: '🇻🇨', dial: '+1-784', name: 'Saint Vincent and the Grenadines' },
+            { code: 'WS', flag: '🇼🇸', dial: '+685', name: 'Samoa' },
+            { code: 'SM', flag: '🇸🇲', dial: '+378', name: 'San Marino' },
+            { code: 'ST', flag: '🇸🇹', dial: '+239', name: 'Sao Tome and Principe' },
+            { code: 'SA', flag: '🇸🇦', dial: '+966', name: 'Saudi Arabia' },
+            { code: 'SN', flag: '🇸🇳', dial: '+221', name: 'Senegal' },
+            { code: 'RS', flag: '🇷🇸', dial: '+381', name: 'Serbia' },
+            { code: 'SC', flag: '🇸🇨', dial: '+248', name: 'Seychelles' },
+            { code: 'SL', flag: '🇸🇱', dial: '+232', name: 'Sierra Leone' },
+            { code: 'SG', flag: '🇸🇬', dial: '+65', name: 'Singapore' },
+            { code: 'SX', flag: '🇸🇽', dial: '+1-721', name: 'Sint Maarten (Dutch part)' },
+            { code: 'SK', flag: '🇸🇰', dial: '+421', name: 'Slovakia' },
+            { code: 'SI', flag: '🇸🇮', dial: '+386', name: 'Slovenia' },
+            { code: 'SB', flag: '🇸🇧', dial: '+677', name: 'Solomon Islands' },
+            { code: 'SO', flag: '🇸🇴', dial: '+252', name: 'Somalia' },
+            { code: 'ZA', flag: '🇿🇦', dial: '+27', name: 'South Africa' },
+            { code: 'GS', flag: '🇬🇸', dial: '+500', name: 'South Georgia' },
+            { code: 'SS', flag: '🇸🇸', dial: '+211', name: 'South Sudan' },
+            { code: 'ES', flag: '🇪🇸', dial: '+34', name: 'Spain' },
+            { code: 'LK', flag: '🇱🇰', dial: '+94', name: 'Sri Lanka' },
+            { code: 'SD', flag: '🇸🇩', dial: '+249', name: 'Sudan' },
+            { code: 'SR', flag: '🇸🇷', dial: '+597', name: 'Suriname' },
+            { code: 'SJ', flag: '🇸🇯', dial: '+47', name: 'Svalbard and Jan Mayen' },
+            { code: 'SZ', flag: '🇸🇿', dial: '+268', name: 'Swaziland' },
+            { code: 'SE', flag: '🇸🇪', dial: '+46', name: 'Sweden' },
+            { code: 'CH', flag: '🇨🇭', dial: '+41', name: 'Switzerland' },
+            { code: 'SY', flag: '🇸🇾', dial: '+963', name: 'Syrian Arab Republic' },
+            { code: 'TW', flag: '🇹🇼', dial: '+886', name: 'Taiwan' },
+            { code: 'TJ', flag: '🇹🇯', dial: '+992', name: 'Tajikistan' },
+            { code: 'TZ', flag: '🇹🇿', dial: '+255', name: 'Tanzania' },
+            { code: 'TH', flag: '🇹🇭', dial: '+66', name: 'Thailand' },
+            { code: 'TL', flag: '🇹🇱', dial: '+670', name: 'Timor-Leste' },
+            { code: 'TG', flag: '🇹🇬', dial: '+228', name: 'Togo' },
+            { code: 'TK', flag: '🇹🇰', dial: '+690', name: 'Tokelau' },
+            { code: 'TO', flag: '🇹🇴', dial: '+676', name: 'Tonga' },
+            { code: 'TT', flag: '🇹🇹', dial: '+1-868', name: 'Trinidad and Tobago' },
+            { code: 'TN', flag: '🇹🇳', dial: '+216', name: 'Tunisia' },
+            { code: 'TR', flag: '🇹🇷', dial: '+90', name: 'Turkey' },
+            { code: 'TM', flag: '🇹🇲', dial: '+993', name: 'Turkmenistan' },
+            { code: 'TC', flag: '🇹🇨', dial: '+1-649', name: 'Turks and Caicos Islands' },
+            { code: 'TV', flag: '🇹🇻', dial: '+688', name: 'Tuvalu' },
+            { code: 'UG', flag: '🇺🇬', dial: '+256', name: 'Uganda' },
+            { code: 'UA', flag: '🇺🇦', dial: '+380', name: 'Ukraine' },
+            { code: 'AE', flag: '🇦🇪', dial: '+971', name: 'United Arab Emirates' },
+            { code: 'GB', flag: '🇬🇧', dial: '+44', name: 'United Kingdom' },
+            { code: 'US', flag: '🇺🇸', dial: '+1', name: 'United States' },
+            { code: 'UM', flag: '🇺🇲', dial: '+1', name: 'United States Minor Outlying Islands' },
+            { code: 'UY', flag: '🇺🇾', dial: '+598', name: 'Uruguay' },
+            { code: 'UZ', flag: '🇺🇿', dial: '+998', name: 'Uzbekistan' },
+            { code: 'VU', flag: '🇻🇺', dial: '+678', name: 'Vanuatu' },
+            { code: 'VE', flag: '🇻🇪', dial: '+58', name: 'Venezuela' },
+            { code: 'VN', flag: '🇻🇳', dial: '+84', name: 'Viet Nam' },
+            { code: 'VG', flag: '🇻🇬', dial: '+1-284', name: 'Virgin Islands (British)' },
+            { code: 'VI', flag: '🇻🇮', dial: '+1-340', name: 'Virgin Islands (U.S.)' },
+            { code: 'WF', flag: '🇼🇫', dial: '+681', name: 'Wallis and Futuna' },
+            { code: 'EH', flag: '🇪🇭', dial: '+212', name: 'Western Sahara' },
+            { code: 'YE', flag: '🇾🇪', dial: '+967', name: 'Yemen' },
+            { code: 'ZM', flag: '🇿🇲', dial: '+260', name: 'Zambia' },
+            { code: 'ZW', flag: '🇿🇼', dial: '+263', name: 'Zimbabwe' },
+            { code: 'AX', flag: '🇦🇽', dial: '+358', name: 'Åland Islands' },
+        ];
+
+        // Populate the phone country code select
+        document.addEventListener('DOMContentLoaded', function () {
+            const phoneSelect = document.getElementById('countryCode');
+            // Default to Netherlands
+            const defaultPhoneOption = document.createElement('option');
+            defaultPhoneOption.value = '+31';
+            defaultPhoneOption.textContent = '🇳🇱 +31';
+            phoneSelect.appendChild(defaultPhoneOption);
+
+            countries.forEach(country => {
+                if (country.dial !== '+31') {
+                    const option = document.createElement('option');
+                    option.value = country.dial;
+                    option.textContent = country.flag + ' ' + country.dial;
+                    phoneSelect.appendChild(option);
+                }
+            });
+
+            // Sort phone options
+            Array.from(phoneSelect.options).sort((a, b) => a.text.localeCompare(b.text)).forEach(option => phoneSelect.appendChild(option));
+
+            // Populate the country name select
+            const countryNameSelect = document.getElementById('countryName');
+            // Default to Netherlands
+            const defaultCountryOption = document.createElement('option');
+            defaultCountryOption.value = 'Netherlands';
+            defaultCountryOption.textContent = '🇳🇱 Netherlands';
+            countryNameSelect.appendChild(defaultCountryOption);
+
+            countries.forEach(country => {
+                if (country.name !== 'Netherlands') {
+                    const option = document.createElement('option');
+                    option.value = country.name;
+                    option.textContent = country.flag + ' ' + country.name;
+                    countryNameSelect.appendChild(option);
+                }
+            });
+
+            // Sort country name options
+            Array.from(countryNameSelect.options).sort((a, b) => a.text.localeCompare(b.text)).forEach(option => countryNameSelect.appendChild(option));
+        });
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Get form values
+            const firstName = this.querySelector('input[placeholder="John"]').value;
+            const lastName = this.querySelector('input[placeholder="Doe"]').value;
+            const email = this.querySelector('input[type="email"]').value;
+            const subject = this.querySelector('input[placeholder="How can we help you?"]').value;
+            const message = this.querySelector('textarea').value;
+
+            // Simple validation
+            if (!firstName || !lastName || !email || !subject || !message) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+
+            // If all validations pass
+            showNotification('Thank you for your message! We will get back to you soon.', 'success');
+            this.reset();
+        });
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg text-white max-w-sm transform transition-transform duration-300 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'
+                }`;
+            notification.textContent = message;
+
+            // Add to page
+            document.body.appendChild(notification);
+
+            // Remove after 4 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+
+        // Load header and footer
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                const navbarHeader = document.getElementById('navbar-header');
+                navbarHeader.innerHTML = data;
+                navbarHeader.offsetHeight;
+                navbarHeader.classList.add('sticky');
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                const footer = document.getElementById('footer-new');
+                footer.innerHTML = data;
+                footer.offsetHeight;
+                footer.classList.add('sticky');
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+
+</body>
+
+</html>

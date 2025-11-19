@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Retailer - Chic & Holland</title>
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet" href="assets/css/styless.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @font-face {
+            font-family: 'Adorn Story Serif';
+            src: url('assets/fonts/AdornStorySerif-Regular.woff2') format('woff2'),
+                url('assets/fonts/AdornStorySerif-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .font-adornstoryserif {
+            font-family: 'Adorn Story Serif', 'Playfair Display', serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* small helper to make the phone/country controls look decent if using custom styles */
+        .phone-input-container {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .country-select,
+        .phone-input {
+            height: 44px;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db; /* gray-300 */
+        }
+
+        .country-select {
+            min-width: 110px;
+        }
+
+        /* small responsive adjustments */
+        @media (min-width: 1024px) {
+            .hero-title-size {
+                font-size: 2.25rem; /* text-4xl approximated */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <div id="navbar-header"></div>
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                const navbarHeader = document.getElementById('navbar-header');
+                navbarHeader.innerHTML = data;
+                navbarHeader.offsetHeight; // Trigger reflow
+                navbarHeader.classList.add('sticky');
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+
+    <div class="mb-8 flex flex-col md:mt-28 gap-6">
+
+        <!-- HERO SECTION -->
+        <section class="relative flex h-[45vh] items-center justify-center overflow-hidden">
+            <img src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/latest-content/0C4A9275%20copy.jpg"
+                alt="Elegant dress on a mannequin in a showroom"
+                class="absolute top-0 left-0 w-full h-full object-cover -z-10">
+
+            <div class="absolute top-0 left-0 w-full h-full bg-black/50 -z-10"></div>
+
+            <h1 class="font-adornstoryserif hero-title-size text-4xl text-white">Become a Retailer</h1>
+        </section>
+
+        <!-- CONTENT SECTION -->
+        <div class="flex flex-col-reverse justify-between gap-6 px-8 md:flex-row">
+
+            <!-- VIDEO -->
+            <div class="mx-auto h-[700px] w-[450px]">
+                <video
+                    src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/new-collection-videos/COUTURE/Sequence 04_1.mp4"
+                    autoplay loop muted playsinline controlslist="nodownload"
+                    class="h-full w-full rounded object-cover">
+                </video>
+            </div>
+
+            <!-- TEXT + INLINE FORM -->
+            <div class="flex flex-col gap-3 px-2 py-4 text-lg 2xl:w-[60%] 2xl:px-0">
+                <h2 class="mb-6 text-2xl font-bold">
+                    THANK YOU FOR YOUR INTEREST IN BECOMING A CHIC & HOLLAND RETAILER!
+                </h2>
+
+                <p>
+                    We appreciate your interest in joining the Chic & Holland retailer network! We are overjoyed to
+                    hear that you find our brand appealing and would like to carry the brand. To start the process of
+                    becoming a Chic & Holland retailer, please send an email to
+                    <a href="mailto:info@chicandholland.com" class="text-blue-500 hover:underline">
+                        info@chicandholland.com
+                    </a>
+                </p>
+
+                <p>
+                    Please provide the store's name, address, phone number, website, and person to contact. We will
+                    check your application and get in touch with you as soon as possible. If you need any additional
+                    assistance, feel free to reach out to us.
+                </p>
+
+                <!-- INLINE FORM (replaces button + modal) -->
+                <div class="bg-white p-8 mt-4 rounded-xl shadow-sm">
+                    <h3 class="text-2xl mb-2">Send Us a Message</h3>
+                    <p class="text-gray-600 mb-6">Fill out the form below and we'll get back to you shortly.</p>
+
+                    <form id="retailerForm" class="space-y-3" method="post" action="#">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">First Name *</label>
+                                <input name="firstName" class="form-input w-full h-11 rounded-lg px-4 py-2" placeholder="John" required>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">Last Name *</label>
+                                <input name="lastName" class="form-input w-full h-11 rounded-lg px-4 py-2" placeholder="Doe" required>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">Email Address *</label>
+                            <input type="email" name="email" class="form-input w-full h-11 rounded-lg px-4 py-2"
+                                placeholder="johndoe@gmail.com" required>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">Phone Number</label>
+                            <div class="phone-input-container">
+                                <select name="countryCode" class="country-select" id="countryCode">
+                                    <option value="+91">+91</option>
+                                    <option value="+31">+31</option>
+                                    <option value="+44">+44</option>
+                                    <!-- add more as needed -->
+                                </select>
+                                <input type="tel" name="phone" class="phone-input flex-1" placeholder="Enter your phone number">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">Subject *</label>
+                            <input name="subject" class="form-input w-full h-11 rounded-lg px-4 py-2" placeholder="How can we help you?" required>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">Country *</label>
+                                <select name="countryName" id="countryName" class="form-input w-full h-11 rounded-lg px-4 py-2" required>
+                                    <option value="">Select country</option>
+                                    <option>Netherlands</option>
+                                    <option>India</option>
+                                    <option>United Kingdom</option>
+                                    <!-- add your list or populate dynamically -->
+                                </select>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-700">State/Province</label>
+                                <input name="state" class="form-input w-full h-11 rounded-lg px-4 py-2" placeholder="North Holland">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-700">Message *</label>
+                            <textarea name="message" class="form-input w-full rounded-lg px-4 py-3 min-h-[120px]" placeholder="Tell us more about your inquiry..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full h-12 rounded-lg text-white bg-black font-medium text-lg hover:bg-gray-800">Send Message</button>
+                    </form>
+
+                    <!-- Optional success message area -->
+                    <div id="formSuccess" class="hidden mt-3 text-green-600 font-medium">Thanks — your message has been received.</div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div id="footer-new"></div>
+    <script>
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                const footer = document.getElementById('footer-new');
+                footer.innerHTML = data;
+                footer.offsetHeight; // Trigger reflow
+                footer.classList.add('sticky');
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+
+    <!-- Optional: simple client-side form handling (demo) -->
+    <script>
+        document.getElementById('retailerForm')?.addEventListener('submit', function (e) {
+            e.preventDefault();
+            // Demo: collect data and show simple success message
+            const form = e.target;
+            const data = Object.fromEntries(new FormData(form).entries());
+            console.log('Form data:', data);
+
+            // Here you would normally send `data` via fetch() to your backend or form endpoint.
+            // For demo, show success text:
+            form.reset();
+            const success = document.getElementById('formSuccess');
+            if (success) {
+                success.classList.remove('hidden');
+                setTimeout(() => success.classList.add('hidden'), 6000);
+            }
+        });
+    </script>
+</body>
+
+</html>
+    

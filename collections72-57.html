@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Moon 22/23 - Chic & Holland</title>
+    <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet" href="assets/css/styless.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="mobile.js"></script>
+
+    <style>
+        .font-vivaldi {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .bg-primary {
+            background-color: #3b82f6;
+        }
+
+        /* Example primary color */
+        .text-primary-foreground {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!--NAV SECTION START HERE..-->
+    <div id="navbar-header"></div>
+    <!-- Other content -->
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                const navbarHeader = document.getElementById('navbar-header');
+                navbarHeader.innerHTML = data;
+
+                // Force reflow to ensure sticky positioning is applied
+                navbarHeader.offsetHeight; // Trigger reflow
+                navbarHeader.classList.add('sticky'); // Ensure sticky class is applied
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+    <!--NAV SECTION END HERE..-->
+
+    <div class="bg-white dark:bg-gray-900">
+        <!-- Hero Section -->
+        <section class="relative flex h-[50vh] items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-[1] bg-black/50"></div>
+            <video class="absolute inset-0 z-0 h-full w-full object-cover will-change-transform"
+                src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/vidieos/bannervideo.mp4" autoplay loop
+                playsinline preload="metadata" controlslist="nodownload"></video>
+            <h1 class="z-[2] text-center font-vivaldi text-5xl text-white">Blue Moon 22/23</h1>
+        </section>
+
+        <!-- Product Grids -->
+        <div class="mx-8 mt-10 flex flex-col gap-6">
+            <!-- First Grid -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:grid-rows-1">
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/579">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF885 A product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/46326094-1b7c-485b-a4a7-0764e5ad2b66.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF885 A</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/592">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110012 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/7ec36bd4-8c5f-4597-a89e-2c7f2c6bb1ab.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110012</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/593">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110013 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/ad27ff5b-149b-4d1a-8e3e-e83d6a28e856.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110013</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/595">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110014 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/cc143b52-d6ea-428e-a765-d39407b4d519.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110014</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Grid -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:grid-rows-1">
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/596">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110015 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/eba227bf-b5d8-4051-9a13-0012cc98d973.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110015</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/598">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110016 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/46e100c3-5b97-4a13-95ea-1999a3494545.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110016</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/599">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110022 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/be395895-d466-4a36-810e-f40d8990fffc.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110022</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/600">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110024 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/925f936c-aa3f-47f5-8f7f-77c3b04a3fbc.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110024</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Third Grid -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:grid-rows-1">
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/601">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110025 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/23ac4660-5b79-4206-8888-9dedfe780be3.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110025</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/603">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110026 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/7bc55f19-94f0-4d97-a93e-7214fdb5a908.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110026</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/604">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110027 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/39c7e91e-9d21-4e55-a4d4-43120df4e04c.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110027</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="/product/605">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's HF110028 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/5fb678ed-abea-49b2-986f-61f3648a7562.jpg">
+                            </div>
+                        </a>
+                        <p
+                            class="absolute right-2 top-2 cursor-text bg-primary p-1 text-sm text-primary-foreground 2xl:text-xl">
+                            HF110028</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="flex h-20 w-full items-center justify-center">
+                <div class="flex animate-pulse space-x-4">
+                    <div class="h-10 w-10 rounded-full bg-gray-200"></div>
+                    <div class="flex-1 space-y-2 py-1">
+                        <div class="h-2 rounded bg-gray-200"></div>
+                        <div class="h-2 w-5/6 rounded bg-gray-200"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script>
+            // JavaScript for video autoplay and hover effects
+            document.addEventListener('DOMContentLoaded', function () {
+                // Video handling
+                const video = document.querySelector('video');
+                video.muted = true; // Mute for autoplay compatibility
+                video.play().catch(function (error) {
+                    console.log('Autoplay prevented:', error);
+                });
+
+                // Unmute on user interaction
+                document.addEventListener('click', function () {
+                    if (video.muted) {
+                        video.muted = false;
+                        video.play();
+                    }
+                }, { once: true });
+
+                // Group hover effects
+                const groups = document.querySelectorAll('.group');
+                groups.forEach(group => {
+                    group.addEventListener('mouseenter', function () {
+                        this.style.transform = 'scale(1.02)';
+                        this.style.transition = 'transform 0.3s ease';
+                    });
+                    group.addEventListener('mouseleave', function () {
+                        this.style.transform = 'scale(1)';
+                    });
+                });
+
+                // Image load handling for lazy loaded images
+                const images = document.querySelectorAll('img[loading="lazy"]');
+                images.forEach(img => {
+                    img.addEventListener('load', function () {
+                        this.classList.add('opacity-100');
+                    });
+                    img.addEventListener('error', function () {
+                        console.log('Image load error:', this.src);
+                    });
+                });
+            });
+        </script>
+    </div>
+    <!--NAV SECTION START HERE..-->
+    <div id="footer-new"></div>
+    <!-- Other content -->
+    <script>
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                const footer = document.getElementById('footer-new');
+                footer.innerHTML = data;
+
+                // Force reflow to ensure sticky positioning is applied
+                footer.offsetHeight; // Trigger reflow
+                footer.classList.add('sticky'); // Ensure sticky class is applied
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+    <!--NAV SECTION END HERE..-->
+</body>
+
+</html>

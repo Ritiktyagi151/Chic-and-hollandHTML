@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Moon 22/23 - Chic & Holland</title>
+    <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+    <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet" href="assets/css/styless.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="mobile.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'vivaldi': ['Vivaldi', 'serif'], // Assuming Vivaldi font is available or replace with web-safe
+                    },
+                    // colors: {
+                    //     primary: {
+                    //         50: '#000000',
+                    //         500: '#000000', // Example primary color; adjust as needed
+                    //         600: '#000000',
+                    //         950: '#000000',
+                    //     }
+                    // }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+
+    <!--NAV SECTION START HERE..-->
+    <div id="navbar-header"></div>
+    <!-- Other content -->
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                const navbarHeader = document.getElementById('navbar-header');
+                navbarHeader.innerHTML = data;
+
+                // Force reflow to ensure sticky positioning is applied
+                navbarHeader.offsetHeight; // Trigger reflow
+                navbarHeader.classList.add('sticky'); // Ensure sticky class is applied
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+    <!--NAV SECTION END HERE..-->
+
+
+
+
+    <div class="bg-white text-gray-900">
+        <!-- Hero Section with Video Background -->
+        <section class="relative flex h-[50vh] items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-[1] bg-black/50"></div>
+            <video class="absolute inset-0 z-0 h-full w-full object-cover will-change-transform"
+                src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/vidieos/bannervideo.mp4" autoplay loop muted
+                playsinline preload="metadata" controlslist="nodownload">
+            </video>
+            <h1 class="z-[2] text-center font-vivaldi text-5xl text-white">Blue Moon 22/23</h1>
+        </section>
+
+        <!-- Products Grid -->
+        <div class="mx-8 mt-10 flex flex-col gap-6">
+            <!-- First Row -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:grid-rows-1">
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="detail.html?id=BR550001">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's BR550001 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/c03e190c-3565-4dcc-8a0b-d0376533c553.jpg"
+                                    style="color: transparent;">
+                            </div>
+                        </a>
+                        <p class="absolute right-2 top-2 cursor-text  bg-black p-1 text-sm text-white 2xl:text-xl">
+                            BR550001</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="detail.html?id=BR550003">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's BR550003 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/dac6c9e1-2dcd-4676-a41d-6a29e8521d58.jpg"
+                                    style="color: transparent;">
+                            </div>
+                        </a>
+                        <p class="absolute right-2 top-2 cursor-text bg-black p-1 text-sm text-white 2xl:text-xl">
+                            BR550003</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="detail.html?id=BR550006">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's BR550006 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/06810eb0-5b50-45fb-9cdb-605a1826e5f9.jpg"
+                                    style="color: transparent;">
+                            </div>
+                        </a>
+                        <p class="absolute right-2 top-2 cursor-text bg-black p-1 text-sm text-white 2xl:text-xl">
+                            BR550006</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="detail.html?id=BR550007">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's BR550007 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/adfe4a40-c7b4-41b2-8c3c-8317424e9226.jpg"
+                                    style="color: transparent;">
+                            </div>
+                        </a>
+                        <p class="absolute right-2 top-2 cursor-text bg-black p-1 text-sm text-white 2xl:text-xl">
+                            BR550007</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Row -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:grid-rows-1">
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="detail.html?id=BR550008">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's BR550008 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/d56cf31e-8208-40b5-977c-09888703a386.jpg"
+                                    style="color: transparent;">
+                            </div>
+                        </a>
+                        <p class="absolute right-2 top-2 cursor-text bg-black p-1 text-sm text-white 2xl:text-xl">
+                            BR550008</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="detail.html?id=BR550009">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's BR550009 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/31f9e78c-d2af-4982-99b8-f99757bfc617.jpg"
+                                    style="color: transparent;">
+                            </div>
+                        </a>
+                        <p class="absolute right-2 top-2 cursor-text bg-black p-1 text-sm text-white 2xl:text-xl">
+                            BR550009</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="detail.html?id=BR550010">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's BR550010 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/694055d7-6c28-474a-80a1-116c796ad7d5.jpg"
+                                    style="color: transparent;">
+                            </div>
+                        </a>
+                        <p class="absolute right-2 top-2 cursor-text bg-black p-1 text-sm text-white 2xl:text-xl">
+                            BR550010</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer lg:col-span-1 lg:row-span-1">
+                        <a target="_self" href="detail.html?id=BR550011">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's BR550011 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/5a5e8bac-8d9e-4eda-96da-755bfbfee957.jpg"
+                                    style="color: transparent;">
+                            </div>
+                        </a>
+                        <p class="absolute right-2 top-2 cursor-text bg-black p-1 text-sm text-white 2xl:text-xl">
+                            BR550011</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Third Row (Incomplete - two items) -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-4">
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer">
+                        <a target="_self" href="detail.html?id=BR550012">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's BR550012 product" loading="lazy" width="400" height="700"
+                                    decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/products/cff37da9-cc7c-4393-b7d0-0331c76ce3fb.jpg"
+                                    style="color: transparent;">
+                            </div>
+                        </a>
+                        <p class="absolute right-2 top-2 cursor-text bg-black p-1 text-sm text-white 2xl:text-xl">
+                            BR550012</p>
+                    </div>
+                </div>
+                <div class="group">
+                    <div class="relative h-full w-full cursor-pointer">
+                        <a target="_self" href="detail.html?id=TEST112233">
+                            <div class="relative h-full w-full">
+                                <img alt="Chic & Holland's TEST112233 product" width="400" height="700" decoding="async"
+                                    class="h-full w-full max-w-full object-cover transition-opacity duration-300"
+                                    style="color: transparent;">
+                            </div>
+                        </a>
+                        <p class="absolute right-2 top-2 cursor-text bg-black p-1 text-sm text-white 2xl:text-xl">
+                            TEST112233</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Map numeric IDs to product codes
+            const productMap = {
+                39: 'BR550003',
+                45: 'BR550006',
+                46: 'BR550007',
+                68: 'BR550008',
+                70: 'BR550009',
+                77: 'BR550010',
+                78: 'BR550011',
+                94: 'BR550012',
+                1416: 'TEST112233'
+            };
+
+            // Update all links to detail.html?id=CODE
+            document.addEventListener('DOMContentLoaded', function () {
+                const links = document.querySelectorAll('a[href^="/product/"]');
+                links.forEach(link => {
+                    const numericId = link.getAttribute('href').split('/').pop();
+                    const code = productMap[numericId];
+                    if (code) {
+                        link.href = `detail.html?id=${code}`;
+                    }
+                });
+
+                // Ensure video plays on interaction for mobile compatibility
+                const video = document.querySelector('video');
+                video.addEventListener('click', function () {
+                    if (video.paused) {
+                        video.play();
+                    }
+                });
+
+                // Add hover scale effect to product images using JS if Tailwind group-hover isn't sufficient
+                const productGroups = document.querySelectorAll('.group');
+                productGroups.forEach(group => {
+                    const img = group.querySelector('img');
+                    group.addEventListener('mouseenter', () => {
+                        img.style.transform = 'scale(1.05)';
+                    });
+                    group.addEventListener('mouseleave', () => {
+                        img.style.transform = 'scale(1)';
+                    });
+                });
+
+                const images = document.querySelectorAll('img');
+                images.forEach(img => {
+                    img.addEventListener('load', function () {
+                        this.style.opacity = 1;
+                    });
+                    img.style.opacity = 0; // Initial fade in
+                });
+            });
+        </script>
+    </div>
+
+    <!--NAV SECTION START HERE..-->
+    <div id="footer-new"></div>
+    <!-- Other content -->
+
+    <script>
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                const footer = document.getElementById('footer-new');
+                footer.innerHTML = data;
+
+                // Force reflow to ensure sticky positioning is applied
+                footer.offsetHeight; // Trigger reflow
+                footer.classList.add('sticky'); // Ensure sticky class is applied
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+    <!--NAV SECTION END HERE..-->
+
+</body>
+
+</html>

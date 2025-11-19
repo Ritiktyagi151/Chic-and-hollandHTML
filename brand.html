@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="logo" href="assets/images/chicandholland-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chic & Holland - Brand</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="mobile.js"></script>
+
+    <style>
+        .font-adornstoryserif {
+            font-family: 'Adorn Story Serif', 'Playfair Display', serif;
+        }
+
+        /* Global Styles */
+        /* @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap'); */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* Color Variables */
+        :root {
+            --primary-color: #876355;
+            --secondary-color: #000;
+            --accent-color: #fff;
+        }
+
+        /* Custom font for Adorn Story Serif */
+        @font-face {
+            font-family: 'Adorn Story Serif';
+            src: url('assets/fonts/AdornStorySerif-Regular.woff2') format('woff2'),
+                url('assets/fonts/AdornStorySerif-Regular.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        .font-adornstoryserif {
+            font-family: 'Adorn Story Serif', 'Playfair Display', serif;
+        }
+
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Section Animation Classes */
+        .section-container {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section-container.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .section-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section-right.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .section-fade {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .section-fade.active {
+            opacity: 1;
+        }
+
+        /* Overlap slide animations */
+        .overlap-slide {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .overlap-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            transform: translateX(-100%);
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+        }
+
+        .overlap-slide.active::before {
+            transform: translateX(100%);
+        }
+
+        .overlap-slide-content {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: 0.4s;
+        }
+
+        .overlap-slide.active .overlap-slide-content {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Stagger animations for children */
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .stagger-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Text reveal animation */
+        .text-reveal {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-reveal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary-color);
+            transform: translateX(-100%);
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .text-reveal.active::after {
+            transform: translateX(100%);
+        }
+
+        /* Image hover effects */
+        .image-hover {
+            transition: all 0.4s ease;
+        }
+
+        .image-hover:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(135, 99, 85, 0.3);
+        }
+
+        /* Carousel styles */
+        .carousel-container {
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Video styling */
+        .video-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, transparent 30%, transparent 70%, rgba(0, 0, 0, 0.2) 100%);
+            pointer-events: none;
+        }
+
+        /* Decorative elements */
+        .decorative-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.1;
+            animation: moveCircle 20s ease-in-out infinite;
+        }
+
+        @keyframes moveCircle {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            25% {
+                transform: translate(50px, -30px);
+            }
+
+            50% {
+                transform: translate(-30px, 40px);
+            }
+
+            75% {
+                transform: translate(40px, 20px);
+            }
+        }
+
+        /* Modern button with gradient */
+        .modern-btn {
+            background: var(--primary-color);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .modern-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .modern-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .modern-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(135, 99, 85, 0.4);
+        }
+
+        /* Title animation */
+        .animated-title {
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .animated-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.8s ease;
+        }
+
+        .animated-title.active::after {
+            width: 100%;
+        }
+
+        /* Card glass effect */
+        .glass-card {
+            /* background: rgba(255, 255, 255, 0.05); */
+            backdrop-filter: blur(10px);
+            /* border: 1px solid rgba(255, 255, 255, 0.1); */
+        }
+
+        /* Shimmer effect on hover */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .shimmer:hover::before {
+            left: 100%;
+        }
+
+        /* Image reveal with scale */
+        .image-reveal {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .image-reveal.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Section transitions */
+        .section-transition {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-transition::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.03), transparent);
+            transform: translateY(-100%);
+            transition: transform 0.8s ease;
+        }
+
+        .section-transition.active::before {
+            transform: translateY(100%);
+        }
+
+        /* Gradient text */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary-color), #a57f72);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Custom underline */
+        .custom-underline {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .custom-underline::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            transition: transform 0.6s ease;
+        }
+
+        .custom-underline:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        /* Pattern background */
+        .pattern-bg {
+            background-image:
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(135, 99, 85, 0.03) 10px, rgba(135, 99, 85, 0.03) 20px);
+        }
+
+        /* Floating animation */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .float-on-hover:hover {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Card shadow effect */
+        .card-shadow {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: box-shadow 0.4s ease, transform 0.4s ease;
+        }
+
+        .card-shadow:hover {
+            box-shadow: 0 20px 60px rgba(135, 99, 85, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* Image container with overlay */
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            /* border-radius: 0.5rem; */
+        }
+
+        .image-container img {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .image-container:hover img {
+            transform: scale(1.08);
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 2rem;
+        }
+
+        .image-container:hover .image-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <!--NAV SECTION START HERE..-->
+    <div id="navbar-header"></div>
+    <!-- Other content -->
+    <script>
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                const navbarHeader = document.getElementById('navbar-header');
+                navbarHeader.innerHTML = data;
+                // Force reflow to ensure sticky positioning is applied
+                navbarHeader.offsetHeight; // Trigger reflow
+                navbarHeader.classList.add('sticky'); // Ensure sticky class is applied
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+    <!--NAV SECTION END HERE..-->
+    <!-- Section 1: Founder Introduction - Redesigned -->
+    <section class="min-h-screen relative section-transition overflow-hidden">
+        <!-- Background Elements -->
+        <div class="decorative-circle" style="width: 300px; height: 300px; background: #876355; top: 10%; left: 5%;">
+        </div>
+        <div class="decorative-circle"
+            style="width: 250px; height: 250px; background: #876355; bottom: 15%; right: 10%;"></div>
+        <div class="container mx-auto max-w-7xl relative z-10 py-10">
+            <!-- Main content grid -->
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center min-h-[80vh]">
+                <!-- Left column - Text content -->
+                <div class="overlap-slide space-y-8">
+                    <div class="overlap-slide-content">
+                        <!-- Title -->
+                        <div class="stagger-item mb-8">
+                            <h2
+                                class="heading-font font-adornstoryserif text-5xl lg:text-7xl font-bold mb-3 text-white">
+                                Faiza Talat
+                            </h2>
+                            <div class="h-1 w-20 bg-gradient-to-r font-adornstoryserif from-white to-[#876355] mb-4">
+                            </div>
+                            <p class="text-2xl lg:text-3xl text-[#876355] font-semibold tracking-wide">
+                                Founder & Creative Director
+                            </p>
+                        </div>
+                        <!-- Description paragraphs -->
+                        <div class="stagger-item font-mysi space-y-6" style="transition-delay: 0.2s;">
+                            <p class="text-xl font-mysi lg:text-2xl leading-relaxed text-gray-300">
+                                Faiza Talat founded <span class="font-semibold font-mysi text-[#876355]">Chic &
+                                    Holland</span> in
+                                2015,
+                                realizing a childhood dream of bringing her vision of exquisitely crafted dresses to the
+                                world.
+                            </p>
+                        </div>
+                        <div class="stagger-item space-y-6" style="transition-delay: 0.3s;">
+                            <p class="text-lg lg:text-xl font-mysi leading-relaxed text-gray-400">
+                                Based in the Netherlands, chic & holland designs and manufactures luxurious,
+                                hand-crafted
+                                dresses for every special occasion in a woman's life.
+                            </p>
+                        </div>
+                        <div class="stagger-item" style="transition-delay: 0.4s;">
+                            <p class="text-lg font-mysi lg:text-xl leading-relaxed text-gray-400">
+                                Each collection is dedicated to the purity of couture—of color, texture and refined
+                                embellishment details. Our dresses are filled with endless mesmerizing, delicate
+                                patterns
+                                of embellishments imposing a perfectly glamorous silhouette.
+                            </p>
+                        </div>
+                        <!-- Stats or features -->
+                        <!-- <div class="stagger-item grid grid-cols-3 gap-6 pt-8" style="transition-delay: 0.6s;">
+                            <div class="text-center glass-card rounded-2xl p-4 shimmer">
+                                <div class="text-3xl font-bold text-[#876355] heading-font">2015</div>
+                                <div class="text-sm text-gray-400 mt-1">Founded</div>
+                            </div>
+                            <div class="text-center glass-card rounded-2xl p-4 shimmer">
+                                <div class="text-3xl font-bold text-[#876355] heading-font">100%</div>
+                                <div class="text-sm text-gray-400 mt-1">Handcrafted</div>
+                            </div>
+                            <div class="text-center glass-card rounded-2xl p-4 shimmer">
+                                <div class="text-3xl font-bold text-[#876355] heading-font">∞</div>
+                                <div class="text-sm text-gray-400 mt-1">Elegance</div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+                <!-- Right column - Image -->
+                <div class="section-right">
+                    <div class=" relative">
+                        <div class="relative overflow-hidden rounded-3xl shadow-2xl card-shadow">
+                            <img src="assets/images/faiza-falat.jpeg"
+                                alt="Faiza Talat" class="w-full h-[600px] lg:h-[700px] object-cover" loading="lazy" />
+                            <!-- Overlay gradient -->
+                            <!-- <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div> -->
+                        </div>
+                        <!-- Floating badge -->
+                        <!-- <div class="absolute -bottom-6 -right-6 glass-card rounded-2xl p-6 shadow-xl">
+                            <p class="heading-font text-2xl font-bold text-black">Est. 2015</p>
+                            <p class="text-sm text-black">Netherlands</p>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <!-- Quote section -->
+            <div class="section-fade mt-20 text-center max-w-3xl mx-auto">
+                <div class="glass-card rounded-3xl p-10 shadow-xl">
+                    <svg class="w-12 h-12 mx-auto text-[#876355] mb-4 opacity-70" fill="currentColor"
+                        viewBox="0 0 32 32">
+                        <path
+                            d="M10 8c-3.3 0-6 2.7-6 6v10h10V14h-6c0-2.2 1.8-4 4-4V8zm14 0c-3.3 0-6 2.7-6 6v10h10V14h-6c0-2.2 1.8-4 4-4V8z" />
+                    </svg>
+                    <p class="text-2xl lg:text-3xl  font-light text-gray-300 italic leading-relaxed">
+                        "Every dress tells a story of elegance, craftsmanship, and the dreams of the woman who wears
+                        it."
+                    </p>
+                    <p class="text-lg text-[#876355] font-adornstoryserif font-bold mt-4 ">— Faiza Talat</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 2: The Label & Choices -->
+    <section class="py-20 section-container">
+        <div class="container mx-auto">
+            <!-- THE LABEL Section -->
+            <div class="overlap-slide mb-32">
+                <div class="overlap-slide-content text-center">
+                    <h2 class="font-adornstoryserif text-3xl md:text-4xl text-[#876355] mb-8 custom-underline">
+                        THE LABEL
+                    </h2>
+                    <div class="w-full md:w-[40%] mx-auto mt-8">
+                        <div class="relative h-[400px] w-full">
+                            <img alt="Chic & Holland Logo" loading="lazy" width="0" height="0" decoding="async"
+                                class="h-full w-full max-w-full object-contain transition-opacity duration-300 image-hover"
+                                src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/brand_page/CH%20Monogram_Rose%20Gold.png"
+                                id="labelLogo">
+                        </div>
+                    </div>
+                    <p
+                        class="mt-12 max-w-7xl mx-auto font-mysi text-lg md:text-xl 2xl:text-2xl text-gray-300 leading-relaxed">
+                        Women's wear label headquartered in the Netherlands that creates, manufactures, and distributes
+                        hand-crafted, high-end gowns for special events. Chic & Holland have more than 150 authorized
+                        retailers within 25 countries.
+                    </p>
+                </div>
+            </div>
+            <!-- CHOICES Section -->
+            <div class="overlap-slide">
+                <div class="overlap-slide-content text-center">
+                    <h2 class="font-adornstoryserif text-3xl md:text-4xl text-[#876355] mb-8 custom-underline">
+                        CHOICES
+                    </h2>
+                    <div class="w-full md:w-[40%] mx-auto mt-8">
+                        <div class="relative h-[600px] w-full">
+                            <img alt="Chic & Holland Design" loading="lazy" width="0" height="0" decoding="async"
+                                class="h-full w-full max-w-full object-contain transition-opacity duration-300 image-hover"
+                                src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/brand_page/B406-38-PaperFinish.png"
+                                id="choicesImage">
+                        </div>
+                    </div>
+                    <p
+                        class="mt-12 max-w-7xl mx-auto font-mysi text-lg md:text-xl 2xl:text-2xl text-gray-300 leading-relaxed">
+                        The captivating, delicate patterns of embellishment impose a breathtaking silhouette to the
+                        ineffable enchantment of hues in these handcrafted evening dresses. The label also has a bespoke
+                        range where you may create your own special day gown.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 3: Craftsmanship & Gallery -->
+    <section class="py-6 section-container">
+        <div class="container mx-auto px-4">
+            <!-- Image Grid -->
+            <div class="grid grid-cols-1 mx-auto  md:grid-cols-3 gap-2 mb-20">
+                <div class="section-fade">
+                    <div class="image-container card-shadow h-full">
+                        <img alt="Chic & Holland Design 1" loading="lazy" width="0" height="0" decoding="async"
+                            class="h-full w-full max-w-full object-cover transition-all duration-500"
+                            src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/Brand_New/image2.webp"
+                            id="gridImage1">
+                        <div class="image-overlay">
+                            <!-- <p class="text-white text-xl font-adornstoryserif">Elegance Defined</p> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="section-fade" style="transition-delay: 0.2s;">
+                    <div class="image-container card-shadow h-full">
+                        <img alt="Chic & Holland Design 2" loading="lazy" width="0" height="0" decoding="async"
+                            class="h-full w-full max-w-full object-cover transition-all duration-500"
+                            src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/Brand_New/image3.webp"
+                            id="gridImage2">
+                        <div class="image-overlay">
+                            <!-- <p class="text-white text-xl font-adornstoryserif">Timeless Beauty</p> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="section-fade" style="transition-delay: 0.4s;">
+                    <div class="image-container card-shadow h-full">
+                        <img alt="Chic & Holland Design 3" loading="lazy" width="0" height="0" decoding="async"
+                            class="h-full w-full max-w-full object-cover transition-all duration-500"
+                            src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/Brand_New/image4.webp"
+                            id="gridImage3">
+                        <div class="image-overlay">
+                            <!-- <p class="text-white text-xl font-adornstoryserif">Artisan Craft</p> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- CRAFTMANSHIP Section -->
+            <div class="overlap-slide mb-20">
+                <div class="overlap-slide-content text-center max-w-4xl mx-auto">
+                    <h2 class="font-adornstoryserif text-3xl md:text-4xl text-[#876355] mb-8 custom-underline">
+                        CRAFTMANSHIP
+                    </h2>
+                    <p class="text-lg md:text-xl font-mysi 2xl:text-2xl text-gray-300 leading-relaxed">
+                        Each Season one-of-a-kind design is created with special care at their own Atelier. A single
+                        silhouette can take up to hundreds of man-hours to complete, ensuring delivery within the time
+                        frame. The design team themselves seeks out the high-quality raw materials and the proper
+                        implementation of each design.
+                    </p>
+                </div>
+            </div>
+            <!-- Video Section -->
+            <div class="section-fade video-container  overflow-hidden shadow-2xl rounded-2xl max-w-5xl mx-auto">
+                <video src="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/Brand_New/chick&amp;.mov"
+                    autoplay muted loop playsinline controlslist="nodownload" class="m-0 h-full w-full p-0"
+                    id="brandVideo"
+                    poster="https://ymts.blr1.cdn.digitaloceanspaces.com/chicandholland/Brand_New/image2.webp">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 4: Official Sponsor & Celebrity Endorsements -->
+    <section class="py-20 section-container">
+        <div class="container mx-auto">
+            <!-- OFFICIAL SPONSOR Section -->
+            <div class="overlap-slide mb-20">
+                <div class="overlap-slide-content text-center">
+                    <h2 class="font-adornstoryserif text-3xl md:text-4xl text-[#876355] mb-8 custom-underline">
+                        OFFICIAL SPONSOR
+                    </h2>
+                    <p class="w-full md:w-[70%] mx-auto text-lg md:text-xl 2xl:text-2xl text-gray-300 leading-relaxed">
+                        Chic & Holland partnered with MISS WORLD NETHERLANDS and the MISS NETHERLANDS show to design
+                        gowns for participants and other celebrities.
+                    </p>
+                </div>
+            </div>
+            <!-- Celebrity Carousel -->
+            <div class="overlap-slide">
+                <div class="overlap-slide-content">
+                    <h3 class="text-center font-adornstoryserif text-2xl md:text-3xl text-[#876355] mb-12">
+                        Worn By Icons
+                    </h3>
+                    <div class="flex justify-center gap-4 mb-8">
+                        <button id="carouselPrev"
+                            class="bg-[#876355] text-white px-4 py-2 rounded-full hover:bg-[#765548] transition-colors"
+                            aria-label="Previous slide">
+                            ← Previous
+                        </button>
+                        <button id="carouselNext"
+                            class="bg-[#876355] text-white px-4 py-2 rounded-full hover:bg-[#765548] transition-colors"
+                            aria-label="Next slide">
+                            Next →
+                        </button>
+                    </div>
+                    <div class="overflow-hidden">
+                        <div class="flex carousel-container transition-transform duration-700 ease-in-out"
+                            id="carouselTrack">
+                            <div role="group" aria-roledescription="slide"
+                                class="min-w-0 shrink-0 grow-0 pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                                <div class="flex h-full flex-col items-center gap-4">
+                                    <div class="relative w-full overflow-hidden  aspect-[3/4]">
+                                        <img alt="Miss Universe 2024 - Victoria Kjær Theilvig" loading="lazy"
+                                            width="400" height="533" decoding="async"
+                                            class="h-full w-full max-w-full object-fill transition-opacity duration-300 image-hover"
+                                            src="assets/images/celebrity-img/img1.webp">
+                                    </div>
+                                    <p
+                                        class="text-center font-mysi md:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-3xl text-gray-300">
+                                        Miss Universe 2024 - Victoria Kjær Theilvig
+                                    </p>
+                                </div>
+                            </div>
+                            <div role="group" aria-roledescription="slide"
+                                class="min-w-0 shrink-0 grow-0 pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                                <div class="flex h-full flex-col items-center gap-4">
+                                    <div class="relative w-full overflow-hidden  aspect-[3/4]">
+                                        <img alt="Miss Denmark 2024 - Emma Heyst" loading="lazy" width="400"
+                                            height="533" decoding="async"
+                                            class="h-full w-full max-w-full object-fill transition-opacity duration-300 image-hover"
+                                            src="assets/images/celebrity-img/img-2.webp">
+                                    </div>
+                                    <p
+                                        class="text-center font-mysi md:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-3xl text-gray-300">
+                                        Miss Denmark 2024 - Emma Heyst
+                                    </p>
+                                </div>
+                            </div>
+                            <div role="group" aria-roledescription="slide"
+                                class="min-w-0 shrink-0 grow-0 pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                                <div class="flex h-full flex-col items-center gap-4">
+                                    <div class="relative w-full overflow-hidden  aspect-[3/4]">
+                                        <img alt="Miss Netherlands 2019 - Sharon Pieksma" loading="lazy" width="400"
+                                            height="533" decoding="async"
+                                            class="h-full w-full max-w-full object-fill transition-opacity duration-300 image-hover"
+                                            src="assets/images/celebrity-img/img-3.webp">
+                                    </div>
+                                    <p
+                                        class="text-center font-mysi md:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-3xl text-gray-300">
+                                        Miss Netherlands 2019 - Sharon Pieksma
+                                    </p>
+                                </div>
+                            </div>
+                            <div role="group" aria-roledescription="slide"
+                                class="min-w-0 shrink-0 grow-0 pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                                <div class="flex h-full flex-col items-center gap-4">
+                                    <div class="relative w-full overflow-hidden  aspect-[3/4]">
+                                        <img alt="Miss Universe 2024 - Victoria Kjær Theilvig" loading="lazy"
+                                            width="400" height="533" decoding="async"
+                                            class="h-full w-full max-w-full object-fill transition-opacity duration-300 image-hover"
+                                            src="assets/images/celebrity-img/img4.webp">
+                                    </div>
+                                    <p
+                                        class="text-center font-mysi md:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-3xl text-gray-300">
+                                        Miss Universe 2024 - Victoria Kjær Theilvig
+                                    </p>
+                                </div>
+                            </div>
+                            <div role="group" aria-roledescription="slide"
+                                class="min-w-0 shrink-0 grow-0 pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                                <div class="flex h-full flex-col items-center gap-4">
+                                    <div class="relative w-full overflow-hidden  aspect-[3/4]">
+                                        <img alt="Miss Denmark 2024 - Emma Heyst" loading="lazy" width="400"
+                                            height="533" decoding="async"
+                                            class="h-full w-full max-w-full object-fill transition-opacity duration-300 image-hover"
+                                            src="assets/images/celebrity-img/img5.webp">
+                                    </div>
+                                    <p
+                                        class="text-center font-mysi md:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-3xl text-gray-300">
+                                        Miss Denmark 2024 - Emma Heyst
+                                    </p>
+                                </div>
+                            </div>
+                            <div role="group" aria-roledescription="slide"
+                                class="min-w-0 shrink-0 grow-0 pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                                <div class="flex h-full flex-col items-center gap-4">
+                                    <div class="relative w-full overflow-hidden  aspect-[3/4]">
+                                        <img alt="Miss Netherlands 2019 - Sharon Pieksma" loading="lazy" width="400"
+                                            height="533" decoding="async"
+                                            class="h-full w-full max-w-full object-fill transition-opacity duration-300 image-hover"
+                                            src="assets/images/celebrity-img/img-6.webp">
+                                    </div>
+                                    <p
+                                        class="text-center font-mysi md:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-3xl text-gray-300">
+                                        Miss Netherlands 2019 - Sharon Pieksma
+                                    </p>
+                                </div>
+                            </div>
+                            <div role="group" aria-roledescription="slide"
+                                class="min-w-0 shrink-0 grow-0 pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                                <div class="flex h-full flex-col items-center gap-4">
+                                    <div class="relative w-full overflow-hidden  aspect-[3/4]">
+                                        <img alt="Miss Universe 2024 - Victoria Kjær Theilvig" loading="lazy"
+                                            width="400" height="533" decoding="async"
+                                            class="h-full w-full max-w-full object-fill transition-opacity duration-300 image-hover"
+                                            src="assets/images/celebrity-img/img-7.webp">
+                                    </div>
+                                    <p
+                                        class="text-center font-mysi md:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-3xl text-gray-300">
+                                        Miss Universe 2024 - Victoria Kjær Theilvig
+                                    </p>
+                                </div>
+                            </div>
+                            <div role="group" aria-roledescription="slide"
+                                class="min-w-0 shrink-0 grow-0 pl-4 basis-full md:basis-1/2 lg:basis-1/3">
+                                <div class="flex h-full flex-col items-center gap-4">
+                                    <div class="relative w-full overflow-hidden  aspect-[3/4]">
+                                        <img alt="Miss Denmark 2024 - Emma Heyst" loading="lazy" width="400"
+                                            height="533" decoding="async"
+                                            class="h-full w-full max-w-full object-fill transition-opacity duration-300 image-hover"
+                                            src="assets/images/celebrity-img/img-8.webp">
+                                    </div>
+                                    <p
+                                        class="text-center font-mysi md:text-xl 2xl:text-2xl 3xl:text-3xl 4xl:text-3xl text-gray-300">
+                                        Miss Denmark 2024 - Emma Heyst
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center mt-8 gap-2" id="carouselIndicators"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Section 5: Discover The Aesthetic -->
+    <section class="py-20 max-w-8xl section-container">
+        <header class="pattern-bg py-12 md:py-16 mb-16 text-center section-fade">
+            <h1 class="font-adornstoryserif text-4xl md:text-5xl lg:text-6xl text-gradient">
+                DISCOVER THE AESTHETIC OF THE HOUSE
+            </h1>
+        </header>
+        <main class="container mx-auto px-4 space-y-32 md:space-y-48">
+            <!-- WORLD Section -->
+            <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div class="section-left">
+                    <div class="image-container card-shadow float-on-hover h-full">
+                        <img src="/assets/images/brands-img/world-section-img.jpeg" alt="Chic & Holland Design Process"
+                            class="w-full h-full object-cover">
+                        <!-- <div class="image-overlay">
+                            <p class="text-white text-xl md:text-2xl font-adornstoryserif">Design Team at Work</p>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="section-right space-y-8">
+                    <h2
+                        class="font-adornstoryserif text-4xl md:text-5xl text-[#876355] custom-underline text-center md:text-left">
+                        WORLD
+                    </h2>
+                    <div class="space-y-6">
+                        <p class="text-lg font-mysi md:text-xl text-gray-300 leading-relaxed">
+                            The Chic & Holland Design Team is at the core of the brand. They seek innovation,
+                            high-quality raw materials, and the proper implementation of each proposal. Each silhouette
+                            goes through multiple phases and includes a lot of fine details.
+                        </p>
+                        <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                            The following sections make up the manufacturing process: Creative Design, Pattern
+                            Department, Sewing Unit, Handmade ornamentation Department, 1st Stage- Quality Control, End
+                            Stage, and Final Quality Control.
+                        </p>
+                        <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                            In collaboration with the Sales and Production teams, the Design Department meticulously
+                            plans the design of every CHIC & HOLLAND Dress. All gowns are made in a specified and
+                            regulated manner, with care and love applied at all stages.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- CLASSIC MEET CONTEMPORARY Section -->
+            <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div class="section-left order-2 md:order-1 space-y-8">
+                    <h2
+                        class="font-adornstoryserif text-4xl md:text-5xl text-[#876355] custom-underline text-center md:text-left">
+                        CLASSIC MEET CONTEMPORARY
+                    </h2>
+                    <div class="space-y-6">
+                        <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                            A quick look through the Chic and Holland collections reveals gown after gown meant to make
+                            a woman feel like a tall glass of beauty. The collection's color palette, extravagant
+                            detailing, and neckline or décolletage decorations are what make it modern.
+                        </p>
+                        <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                            Chic and Holland woman is tough, elegant and sophisticated. She knows what she wants and
+                            dresses for herself. She believes in timeless elegance which can be worn to any event rather
+                            than trendy pieces which will only last a season or two. She cares about the quality and
+                            attention to detail.
+                        </p>
+                    </div>
+                </div>
+                <div class="section-right order-1 md:order-2">
+                    <div class="image-container card-shadow float-on-hover h-full">
+                        <img src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/brand_page/0C4A5447%20copy.jpg"
+                            alt="Chic & Holland Classic Contemporary Design" class="w-full h-full object-cover">
+                        <!-- <div class="image-overlay">
+                            <p class="text-white text-xl md:text-2xl font-adornstoryserif">Classic Contemporary
+                                Collection</p>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+            <!-- TIMELESS ELEGANCE Section -->
+            <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div class="section-left">
+                    <div class="image-container card-shadow float-on-hover h-full">
+                        <img src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/brand_page/0C4A5809%20copy.jpg"
+                            alt="Chic & Holland Timeless Elegance" class="w-full h-full object-cover">
+                        <!-- <div class="image-overlay">
+                            <p class="text-white text-xl md:text-2xl font-adornstoryserif">Timeless Elegance Collection
+                            </p>
+                        </div> -->
+                    </div>
+                </div>
+                <div class="section-right space-y-8">
+                    <h2
+                        class="font-adornstoryserif text-4xl md:text-5xl text-[#876355] custom-underline text-center md:text-left">
+                        TIMELESS ELEGANCE
+                    </h2>
+                    <div class="space-y-6">
+                        <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                            Our aim at Chic & Holland is to design and make dresses that will never go out of fashion -
+                            something that our discerning customers will be able to enjoy and appreciate for many years
+                            to come. The colour palette, the modern fabrics, the extravagant detailing and the classic
+                            silhouette when used together lend a very contemporary air to our collections.
+                        </p>
+                        <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                            The Chic & Holland woman is tough, elegant and sophisticated. She knows what she wants and
+                            dresses for herself! She appreciates the finer details and the effort that goes into a
+                            high-quality handmade garment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- TRULY HANDMADE Section -->
+            <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center pb-16">
+                <div class="section-left order-2 md:order-1 space-y-8">
+                    <h2
+                        class="font-adornstoryserif text-4xl md:text-5xl text-[#876355] custom-underline text-center md:text-left">
+                        TRULY HANDMADE
+                    </h2>
+                    <div class="space-y-6">
+                        <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                            We consider ourselves guardians of this craft! In a world where things are increasingly
+                            being made by machines, we choose to painstakingly make all of our dresses by hand, at our
+                            own atelier - something very few brands can truly claim. The craftsmen who've chosen to work
+                            with us have been engaged in this craft for decades which helps us maintain the highest
+                            quality, consistently.
+                        </p>
+                        <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+                            Our dresses can take hundreds of man-hours to produce, because we'd want nothing but the
+                            very best for our customers.
+                        </p>
+                    </div>
+                </div>
+                <div class="section-right order-1 md:order-2">
+                    <div class="image-container card-shadow float-on-hover h-full">
+                        <img src="https://chicandholland-space.ams3.cdn.digitaloceanspaces.com/brand_page/0C4A5674%20copy.jpg"
+                            alt="Chic & Holland Handmade Craftsmanship" class="w-full h-full object-cover">
+                        <!-- <div class="image-overlay">
+                            <p class="text-white text-xl md:text-2xl font-adornstoryserif">Handcrafted Excellence</p>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+    <!--NAV SECTION START HERE..-->
+    <div id="footer-new"></div>
+    <!-- Other content -->
+    <script>
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                const footer = document.getElementById('footer-new');
+                footer.innerHTML = data;
+                // Force reflow to ensure sticky positioning is applied
+                footer.offsetHeight; // Trigger reflow
+                footer.classList.add('sticky'); // Ensure sticky class is applied
+            })
+            .catch(error => console.error('Error loading navbar:', error));
+    </script>
+    <!--NAV SECTION END HERE..-->
+    <script>
+        // Enhanced scroll animations
+        document.addEventListener('DOMContentLoaded', function () {
+            // Section animation observer
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        // Add active class to section container
+                        entry.target.classList.add('active');
+                        // Handle stagger animations for children
+                        const staggerItems = entry.target.querySelectorAll('.stagger-item');
+                        staggerItems.forEach((item, index) => {
+                            setTimeout(() => {
+                                item.classList.add('active');
+                            }, index * 150);
+                        });
+                        // Handle text reveal animations
+                        const textReveals = entry.target.querySelectorAll('.text-reveal');
+                        textReveals.forEach((text) => {
+                            setTimeout(() => {
+                                text.classList.add('active');
+                            }, 300);
+                        });
+                        // Handle animated titles
+                        const animatedTitles = entry.target.querySelectorAll('.animated-title');
+                        animatedTitles.forEach((title) => {
+                            setTimeout(() => {
+                                title.classList.add('active');
+                            }, 500);
+                        });
+                        // Unobserve after animation
+                        sectionObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px'
+            });
+            // Observe all sections
+            document.querySelectorAll('.section-container, .section-left, .section-right, .section-fade, .section-transition, .overlap-slide').forEach((section) => {
+                sectionObserver.observe(section);
+            });
+            // Image loading optimization
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('load', function () {
+                    this.classList.add('opacity-100');
+                });
+            });
+            // Video optimization
+            const brandVideo = document.getElementById('brandVideo');
+            if (brandVideo) {
+                // Add intersection observer for video autoplay optimization
+                const videoObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            // Video is in viewport, try to play
+                            if (brandVideo.paused) {
+                                brandVideo.play().catch(e => {
+                                    console.log('Autoplay prevented, user interaction required');
+                                });
+                            }
+                        } else {
+                            // Video is out of viewport, pause to save resources
+                            if (!brandVideo.paused) {
+                                brandVideo.pause();
+                            }
+                        }
+                    });
+                }, { threshold: 0.5 });
+                videoObserver.observe(brandVideo);
+            }
+            // Carousel functionality
+            const carouselTrack = document.getElementById('carouselTrack');
+            const carouselPrev = document.getElementById('carouselPrev');
+            const carouselNext = document.getElementById('carouselNext');
+            const carouselIndicators = document.getElementById('carouselIndicators');
+            if (carouselTrack && carouselPrev && carouselNext) {
+                const slides = carouselTrack.querySelectorAll('[role="group"]');
+                const slideCount = slides.length;
+                let currentIndex = 0;
+                let autoSlideInterval;
+                // Create indicators
+                function createIndicators() {
+                    carouselIndicators.innerHTML = '';
+                    let numIndicators = slideCount - getSlidesPerView() + 1;
+                    for (let i = 0; i < numIndicators; i++) {
+                        const dot = document.createElement('button');
+                        dot.classList.add('w-3', 'h-3', 'rounded-full', 'transition-colors');
+                        dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                        dot.addEventListener('click', () => {
+                            goToSlide(i);
+                            startAutoSlide();
+                        });
+                        carouselIndicators.appendChild(dot);
+                    }
+                }
+                // Get slides per view based on screen size
+                function getSlidesPerView() {
+                    if (window.innerWidth >= 1024) return 3;
+                    if (window.innerWidth >= 768) return 2;
+                    return 1;
+                }
+                // Calculate maximum index
+                function getMaxIndex() {
+                    return slideCount - getSlidesPerView();
+                }
+                // Go to specific slide
+                function goToSlide(index) {
+                    let maxIndex = getMaxIndex();
+                    if (index < 0) {
+                        index = maxIndex;
+                    } else if (index > maxIndex) {
+                        index = 0;
+                    }
+                    currentIndex = index;
+                    const slideWidth = slides[0].offsetWidth;
+                    const newTransform = -currentIndex * slideWidth;
+                    carouselTrack.style.transform = `translateX(${newTransform}px)`;
+                    updateIndicators();
+                }
+                // Update indicators
+                function updateIndicators() {
+                    const indicators = carouselIndicators.querySelectorAll('button');
+                    indicators.forEach((indicator, i) => {
+                        indicator.classList.toggle('bg-[#876355]', i === currentIndex);
+                        indicator.classList.toggle('bg-gray-600', i !== currentIndex);
+                    });
+                }
+                // Start auto slide
+                function startAutoSlide() {
+                    if (autoSlideInterval) {
+                        clearInterval(autoSlideInterval);
+                    }
+                    autoSlideInterval = setInterval(() => {
+                        goToSlide(currentIndex + 1);
+                    }, 3000);
+                }
+                // Event listeners
+                carouselNext.addEventListener('click', () => {
+                    goToSlide(currentIndex + 1);
+                    startAutoSlide();
+                });
+                carouselPrev.addEventListener('click', () => {
+                    goToSlide(currentIndex - 1);
+                    startAutoSlide();
+                });
+                // Recalculate on resize
+                window.addEventListener('resize', () => {
+                    createIndicators();
+                    goToSlide(currentIndex);
+                });
+                // Initial setup
+                createIndicators();
+                goToSlide(0);
+                startAutoSlide();
+            }
+        });
+    </script>
+</body>
+
+</html>
